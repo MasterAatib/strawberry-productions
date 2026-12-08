@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elemental Spin Tops (Anime) | Minecraft Addon</title>
+
+  <!-- SEO:START -->
+  <meta name="description" content="Collect 7 elemental spin tops (fire, water, nature, wind, rock, ice and electric) and battle the 3 Boss Beyblades in Minecraft Bedrock.">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="canonical" href="https://masteraatib.github.io/strawberry-productions/pages/elemental-beyblade.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../images/favicon-192.png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <meta property="og:site_name" content="Strawberry Productions">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Elemental Spin Tops (Anime) | Minecraft Bedrock Addon">
+  <meta property="og:description" content="Collect 7 elemental spin tops (fire, water, nature, wind, rock, ice and electric) and battle the 3 Boss Beyblades in Minecraft Bedrock.">
+  <meta property="og:url" content="https://masteraatib.github.io/strawberry-productions/pages/elemental-beyblade.html">
+  <meta property="og:image" content="https://masteraatib.github.io/strawberry-productions/images/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Strawberry Productions logo with the tagline “If you can dream it, we can build it.”">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Elemental Spin Tops (Anime) | Minecraft Bedrock Addon">
+  <meta name="twitter:description" content="Collect 7 elemental spin tops (fire, water, nature, wind, rock, ice and electric) and battle the 3 Boss Beyblades in Minecraft Bedrock.">
+  <meta name="twitter:image" content="https://masteraatib.github.io/strawberry-productions/images/og-image.jpg">
+  <meta name="twitter:image:alt" content="Strawberry Productions logo with the tagline “If you can dream it, we can build it.”">
+  <!-- SEO:END -->
+  <!-- Google Font (Genshin-like vibe) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --accent: #38bdf8;
+      --text: #e5e7eb;
+      --muted: #ececec;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #0d0822;
+      background: linear-gradient(180deg, #020617, var(--bg));
+      color: var(--text);
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Sticky Navigation Bar */
+    .navbar-top {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      padding: 10px 20px;
+      background: rgba(10, 10, 40, 0.99);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(136, 127, 255, 0.9);
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .nav-logo-link {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      text-decoration: none;
+    }
+
+    .nav-icon {
+      height: 100px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-title {
+      height: 60px;
+      width: auto;
+      display: block;
+    }
+
+    /* Hero Header */
+    header {
+      position: relative;
+      background: url("https://media.forgecdn.net/attachments/description/1349361/description_e6b4c97f-9782-4fad-9b86-b38036b6a309.png") center/cover no-repeat;
+      min-height: 15vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 100px 20px 60px;
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.1);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 20px;
+    }
+
+    .hero-content h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 3rem;
+      color: #fff;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+      margin-bottom: 10px;
+    }
+
+    .hero-content p {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.2rem;
+      color: #e2e8f0;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+      margin: 0;
+    }
+
+    /* Scroll Container (matches index.html) */
+    .main-scroll {
+      height: 100vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    .main-scroll::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    .main-scroll::-webkit-scrollbar-thumb {
+      background: #38bdf8;
+      border-radius: 6px;
+    }
+
+    .main-scroll::-webkit-scrollbar-thumb:hover {
+      background: #0edbff;
+    }
+
+    .main-scroll::-webkit-scrollbar-track {
+      background: #020617;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 25px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    .card h2 {
+      font-family: 'Cinzel', serif;
+      margin-top: 0;
+      border-bottom: 1px solid #1f2933;
+      padding-bottom: 10px;
+    }
+
+    /* Override for inner headings inside description (keep MCPEDL style) */
+    .card h1, .card h3 {
+      font-family: 'Cinzel', serif;
+    }
+
+    .features ul {
+      padding-left: 20px;
+    }
+
+    .features li {
+      margin-bottom: 8px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .info-box {
+      background: #020617;
+      border-radius: 12px;
+      padding: 15px;
+      border: 1px solid #1f2933;
+    }
+
+    .download {
+      text-align: center;
+    }
+
+    .download a {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 26px;
+      background: var(--accent);
+      color: #020617;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .download a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(56,189,248,0.4);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid #1f2933;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 600px) {
+      .nav-icon {
+        height: 32px;
+      }
+      .nav-title {
+        height: 24px;
+      }
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+      .hero-content p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navbar (only icon + title, redirects to index) -->
+  <nav class="navbar-top">
+    <a href="../index.html" class="nav-logo-link">
+      <img src="../images/strawberryicon.png" alt="Strawberry Productions" class="nav-icon" />
+      <img src="../images/title.png" alt="Strawberry Productions" class="nav-title" />
+    </a>
+  </nav>
+
+  <!-- Scrollable wrapper -->
+  <div class="main-scroll">
+
+    <!-- Hero Header -->
+    <header>
+      <div class="hero-content">
+        <h1>Elemental Spin Tops</h1>
+        <p>7 elements, 3 Boss Beyblades, one winner</p>
+      </div>
+    </header>
+
+    <main class="container">
+
+      <!-- Screenshots -->
+      <section class="card">
+        <h2>Screenshots</h2><br>
+        <p>Preview in action:</p>
+        <div class="gallery">
+          <img src="https://media.forgecdn.net/attachments/description/1349361/description_ecde2791-9244-4480-9721-77349f1f9d82.png" alt="The Launcher">
+          <img src="https://media.forgecdn.net/attachments/description/1349361/description_80e30f8e-d75f-462a-b6bc-6020d2f102bb.png" alt="Inferno Fury">
+          <img src="https://media.forgecdn.net/attachments/description/1349361/description_75334170-f099-4b0a-a823-09eea80f9bcc.png" alt="Vortex Siren">
+          <img src="https://media.forgecdn.net/attachments/description/1349361/description_f0372860-7f7b-49cc-9920-02825c10e4f5.png" alt="Bloom Storm">
+          <img src="https://media.forgecdn.net/attachments/description/1349361/description_3ece8abc-9c72-4fbc-9e3b-0da442d20a8b.png" alt="Aero Sylph">
+          <img src="https://media.forgecdn.net/attachments/description/1349361/description_4d3f1cb5-b614-4d6f-aef2-e32434a9b7ce.png" alt="Raijin Arc">
+          <img src="https://media.forgecdn.net/attachments/description/1349361/description_77a8be81-514c-4ecd-82a5-63a2bb731036.png" alt="Geode Golem">
+          <img src="https://media.forgecdn.net/attachments/description/1349361/description_9948c5d7-a9b3-4e7c-bbb6-2c00d515b347.png" alt="Winter Comet">
+        </div>
+      </section>
+
+      <!-- Description -->
+      <section class="card">
+        <h2>Description:</h2>
+        <h3 style="text-align: left;"><br>Addon: Elemental Spin Tops</h3>
+        <p style="text-align: center;">
+          <span style="text-decoration: underline;">Use the 7 Elemental Spin Tops to stop the 3 Boss Beyblades</span>
+        </p>
+        <p style="text-align: center;">
+          <span style="text-decoration: underline;">Tops battle until only one is left standing</span>
+        </p>
+        <p style="text-align: center;">
+          <span style="text-decoration: underline;">The launcher works in Survival mode</span>
+        </p>
+        <p style="text-align: center;">
+          <span style="text-decoration: underline;">Beyblade mobs are available as spawn eggs</span>
+        </p>
+        <br>
+        <p><em>Looking for the original addon? <a href="beyblade.html" style="color: var(--accent);">Beyblade Classic</a> is a separate addon.</em></p>
+        <br>
+        <h3 style="text-align: left;">The 7 Elements</h3>
+        <p style="text-align: center;">
+          <img style="display: block; margin-left: auto; margin-right: auto;" src="https://media.forgecdn.net/attachments/1328/123/new-project-3-c7b0318.gif"
+               alt="Fire spin top animation" width="50%" height="auto">
+          <br><span style="text-decoration: underline;">Fire type</span>
+        </p>
+        <br>
+        <p style="text-align: center;">
+          <img style="display: block; margin-left: auto; margin-right: auto;" src="https://media.forgecdn.net/attachments/1328/122/new-project-3-3f7675a.gif"
+               alt="Water spin top animation" width="50%" height="auto">
+          <br><span style="text-decoration: underline;">Water type</span>
+        </p>
+        <br>
+        <p style="text-align: center;">
+          <img style="display: block; margin-left: auto; margin-right: auto;" src="https://media.forgecdn.net/attachments/1328/125/new-project-3-68a2294.gif"
+               alt="Nature spin top animation" width="50%" height="auto">
+          <br><span style="text-decoration: underline;">Nature type</span>
+        </p>
+        <br>
+        <p style="text-align: center;">
+          <img style="display: block; margin-left: auto; margin-right: auto;" src="https://media.forgecdn.net/attachments/1328/121/new-project-3-a78c2fb.gif"
+               alt="Wind spin top animation" width="50%" height="auto">
+          <br><span style="text-decoration: underline;">Wind type</span>
+        </p>
+        <br>
+        <p style="text-align: center;">
+          <img style="display: block; margin-left: auto; margin-right: auto;" src="https://media.forgecdn.net/attachments/1328/126/new-project-3-5af95b2.gif"
+               alt="Rock spin top animation" width="50%" height="auto">
+          <br><span style="text-decoration: underline;">Rock type</span>
+        </p>
+        <br>
+        <p style="text-align: center;">
+          <img style="display: block; margin-left: auto; margin-right: auto;" src="https://media.forgecdn.net/attachments/1328/127/new-project-3-2f2b0cf.gif"
+               alt="Ice spin top animation" width="50%" height="auto">
+          <br><span style="text-decoration: underline;">Ice type</span>
+        </p>
+        <br>
+        <p style="text-align: center;">
+          <img style="display: block; margin-left: auto; margin-right: auto;" src="https://media.forgecdn.net/attachments/1328/128/new-project-3-9682469.gif"
+               alt="Electric spin top animation" width="50%" height="auto">
+          <br><span style="text-decoration: underline;">Electric type</span>
+        </p>
+        <br>
+        <h3 style="text-align: left;">Watch YouTube video for better idea</h3><br>
+        <div style="text-align: center;">
+          <a href="https://www.youtube.com/watch?v=J5JKUZ4bv8E" target="_blank" rel="noopener">
+            <img src="https://img.youtube.com/vi/J5JKUZ4bv8E/maxresdefault.jpg" alt="Watch the video on YouTube" width="75%">
+          </a>
+        </div><br>
+        <h2 style="text-align: center;">Click on image to join</h2><br>
+        <p style="text-align: center;">
+          <a href="https://discord.gg/cywgrpgDGQ" target="_blank" rel="nofollow noopener">
+            <img src="https://media.forgecdn.net/attachments/description/1385396/description_b614caa7-16e1-4f2f-96b9-e41f233518de.png" alt="Join the Discord server" width="80%" height="auto">
+          </a>
+        </p>
+      </section>
+
+      <!-- Features -->
+      <section class="card features">
+        <h2>Features</h2><br>
+        <ul>
+          <li>7 elemental spin tops: fire, water, nature, wind, rock, ice and electric</li>
+          <li>3 Boss Beyblades to defeat</li>
+          <li>Spin tops battle until one is left standing</li>
+          <li>Launcher works in Survival mode</li>
+          <li>Beyblade mobs as spawn eggs</li>
+        </ul>
+      </section>
+
+      <!-- Addon Info -->
+      <section class="card">
+        <h2>Addon Info</h2><br>
+        <div class="info-grid">
+          <div class="info-box"><strong>Game Version:</strong><br> Minecraft Bedrock</div>
+          <div class="info-box"><strong>Category:</strong><br> Bedrock Addon (Anime)</div>
+          <div class="info-box"><strong>Creator:</strong><br> Strawberry Productions</div>
+          <div class="info-box"><strong>Status:</strong><br> Ongoing</div>
+        </div>
+      </section>
+
+      <!-- Download -->
+      <section class="card download">
+        <h2>Download</h2><br>
+        <p>Get the latest version below:</p>
+        <!-- 👉 PUT YOUR DOWNLOAD LINK IN THE href BELOW -->
+        <a href="https://your-download-link-for-elemental-beyblade" target="_blank">Download</a>
+        <br><br>
+        <a href="../index.html">⬅ Back to Home</a>
+      </section>
+    </main>
+
+    <footer>
+      <p>Fan-made project. Not affiliated with the official Beyblade franchise or Mojang.</p>
+    </footer>
+
+  </div>
+  <!-- End main-scroll -->
+
+</body>
+</html>

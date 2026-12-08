@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Answer to Extinction | Minecraft Addon</title>
+
+  <!-- SEO:START -->
+  <meta name="description" content="Answer to Extinction is a Minecraft Bedrock addon that uses the DNA of present-day mobs to bring extinct creatures back, from the Dire Wolf and Smilodon to the Velociraptor.">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="canonical" href="https://masteraatib.github.io/strawberry-productions/pages/answer-to-extinction.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../images/favicon-192.png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <meta property="og:site_name" content="Strawberry Productions">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Answer to Extinction | Minecraft Bedrock Addon">
+  <meta property="og:description" content="Answer to Extinction is a Minecraft Bedrock addon that uses the DNA of present-day mobs to bring extinct creatures back, from the Dire Wolf and Smilodon to the Velociraptor.">
+  <meta property="og:url" content="https://masteraatib.github.io/strawberry-productions/pages/answer-to-extinction.html">
+  <meta property="og:image" content="https://masteraatib.github.io/strawberry-productions/images/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Strawberry Productions logo with the tagline “If you can dream it, we can build it.”">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Answer to Extinction | Minecraft Bedrock Addon">
+  <meta name="twitter:description" content="Answer to Extinction is a Minecraft Bedrock addon that uses the DNA of present-day mobs to bring extinct creatures back, from the Dire Wolf and Smilodon to the Velociraptor.">
+  <meta name="twitter:image" content="https://masteraatib.github.io/strawberry-productions/images/og-image.jpg">
+  <meta name="twitter:image:alt" content="Strawberry Productions logo with the tagline “If you can dream it, we can build it.”">
+  <!-- SEO:END -->
+  <!-- Google Font (Genshin-like vibe) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --accent: #38bdf8;
+      --text: #e5e7eb;
+      --muted: #ececec;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #0d0822;
+      background: linear-gradient(180deg, #020617, var(--bg));
+      color: var(--text);
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Sticky Navigation Bar */
+    .navbar-top {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      padding: 10px 20px;
+      background: rgba(10, 10, 40, 0.99);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(136, 127, 255, 0.9);
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .nav-logo-link {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      text-decoration: none;
+    }
+
+    .nav-icon {
+      height: 100px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-title {
+      height: 60px;
+      width: auto;
+      display: block;
+    }
+
+    /* Hero Header */
+    header {
+      position: relative;
+      background: url("https://media.forgecdn.net/attachments/2018/756/a2e_thumbnail_2-png.png") center/cover no-repeat;
+      min-height: 15vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 100px 20px 60px;
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.1);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 20px;
+    }
+
+    .hero-content h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 3rem;
+      color: #fff;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+      margin-bottom: 10px;
+    }
+
+    .hero-content p {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.2rem;
+      color: #e2e8f0;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+      margin: 0;
+    }
+
+    /* Scroll Container (matches index.html) */
+    .main-scroll {
+      height: 100vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    .main-scroll::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    .main-scroll::-webkit-scrollbar-thumb {
+      background: #38bdf8;
+      border-radius: 6px;
+    }
+
+    .main-scroll::-webkit-scrollbar-thumb:hover {
+      background: #0edbff;
+    }
+
+    .main-scroll::-webkit-scrollbar-track {
+      background: #020617;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 25px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    .card h2 {
+      font-family: 'Cinzel', serif;
+      margin-top: 0;
+      border-bottom: 1px solid #1f2933;
+      padding-bottom: 10px;
+    }
+
+    /* Override for inner headings inside description (keep MCPEDL style) */
+    .card h1, .card h3 {
+      font-family: 'Cinzel', serif;
+    }
+
+    .features ul {
+      padding-left: 20px;
+    }
+
+    .features li {
+      margin-bottom: 8px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .info-box {
+      background: #020617;
+      border-radius: 12px;
+      padding: 15px;
+      border: 1px solid #1f2933;
+    }
+
+    .download {
+      text-align: center;
+    }
+
+    .download a {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 26px;
+      background: var(--accent);
+      color: #020617;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .download a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(56,189,248,0.4);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid #1f2933;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 600px) {
+      .nav-icon {
+        height: 32px;
+      }
+      .nav-title {
+        height: 24px;
+      }
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+      .hero-content p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navbar (only icon + title, redirects to index) -->
+  <nav class="navbar-top">
+    <a href="../index.html" class="nav-logo-link">
+      <img src="../images/strawberryicon.png" alt="Strawberry Productions" class="nav-icon" />
+      <img src="../images/title.png" alt="Strawberry Productions" class="nav-title" />
+    </a>
+  </nav>
+
+  <!-- Scrollable wrapper -->
+  <div class="main-scroll">
+
+    <!-- Hero Header -->
+    <header>
+      <div class="hero-content">
+        <h1>Answer to Extinction</h1>
+        <p>Bring extinct creatures back to life using the DNA of today’s mobs</p>
+      </div>
+    </header>
+
+    <main class="container">
+
+      <!-- Screenshots -->
+      <section class="card">
+        <h2>Screenshots</h2><br>
+        <p>Preview in action:</p>
+        <div class="gallery">
+          <img src="https://media.forgecdn.net/attachments/2018/756/a2e_thumbnail_2-png.png" alt="Answer to Extinction screenshot 1">
+          <img src="https://media.forgecdn.net/attachments/1907/65/atoe_mcpedl-jpg.jpg" alt="Answer to Extinction screenshot 2">
+        </div>
+      </section>
+
+      <!-- Description -->
+      <section class="card">
+        <h2>Description:</h2>
+        <h3 style="text-align: left;"><br>New Block : Gene Bench</h3>
+        <p style="text-align: center;">
+          <img style="display: block; margin-left: auto; margin-right: auto;" src="https://media.forgecdn.net/attachments/description/1639128/description_6ae9a723-d723-4a35-bbf2-f10dde6e9175.webp"
+               alt="The Gene Bench block" width="60%" height="auto">
+        </p>
+        <br>
+        <p style="text-align: center;">
+          <img style="display: block; margin-left: auto; margin-right: auto;" src="https://media.forgecdn.net/attachments/description/1639128/description_d841eb44-c05a-4476-9110-cd6dfc82263d.png"
+               alt="Gene Bench recipes" width="60%" height="auto">
+        </p>
+        <br>
+        <p style="text-align: center;">
+          <span style="text-decoration: underline;">The Gene Bench is where the DNA you collect is turned into creatures</span>
+        </p>
+        <p style="text-align: center;">
+          <span style="text-decoration: underline;">A glass bottle is all you need to unlock every recipe</span>
+        </p>
+        <br>
+        <p style="text-align: center;">
+          <img style="display: block; margin-left: auto; margin-right: auto;" src="https://media.forgecdn.net/attachments/description/1639128/description_f408ca9e-de1c-490c-bc51-52ac343e9938.jpg"
+               alt="Unlocking all recipes with a glass bottle" width="60%" height="auto">
+        </p>
+        <br>
+        <br>
+        <h3 style="text-align: left;">All the things you need</h3>
+        <p style="text-align: center;">
+          <img style="display: block; margin-left: auto; margin-right: auto;" src="https://media.forgecdn.net/attachments/description/1639128/description_a4e37677-4be2-4a59-967f-0a2ae9e9b801.jpg"
+               alt="Everything needed to revive a creature" width="60%" height="auto">
+        </p>
+        <br>
+        <br>
+        <h3 style="text-align: left;">Collecting DNA</h3>
+        <p style="text-align: center;">
+          <img style="display: block; margin-left: auto; margin-right: auto;" src="https://media.forgecdn.net/attachments/1873/383/dna_collected-ezgif-com-optiwebp-webp.webp"
+               alt="Hitting a mob to collect its DNA" width="70%" height="auto">
+          <br><span style="text-decoration: underline;">Hit a mob to collect its DNA</span>
+        </p>
+        <br>
+        <h3 style="text-align: left;">Creature: Dire Wolf</h3>
+        <p style="text-align: center;">
+          <img style="display: block; margin-left: auto; margin-right: auto;" src="https://media.forgecdn.net/attachments/description/1639128/description_0fd13a19-4462-4c46-a22e-1ab762d2e8ce.jpg"
+               alt="Dire Wolf" width="60%" height="auto">
+          <br><span style="text-decoration: underline;">Ridable, with a stronger attack than a normal wolf</span>
+        </p>
+        <p style="text-align: center;">
+          <span style="text-decoration: underline;">HP = 20 (40 planned)</span>
+        </p>
+        <p style="text-align: center;">
+          <img style="display: block; margin-left: auto; margin-right: auto;" src="https://media.forgecdn.net/attachments/1873/382/direwolf_spawn-ezgif-com-optiwebp-webp.webp"
+               alt="A Dire Wolf spawning" width="60%" height="auto">
+          <br><span style="text-decoration: underline;">Spawning</span>
+        </p>
+        <br>
+        <h3 style="text-align: left;">Creature: Smilodon</h3>
+        <p style="text-align: center;">
+          <img style="display: block; margin-left: auto; margin-right: auto;" src="https://media.forgecdn.net/attachments/description/1639128/description_8a9055c6-83b8-4648-982a-d884ce705152.jpg"
+               alt="Smilodon" width="60%" height="auto">
+        </p>
+        <br>
+        <p style="text-align: center;">
+          <span style="text-decoration: underline;">Tame it with a milk bucket</span>
+        </p>
+        <p style="text-align: center;">
+          <span style="text-decoration: underline;">Ridable, and can be told to sit</span>
+        </p>
+        <p style="text-align: center;">
+          <span style="text-decoration: underline;">Eats meat, a healing potion is recommended</span>
+        </p>
+        <br>
+        <h3 style="text-align: left;">Creature: Velociraptor</h3>
+        <p style="text-align: center;">
+          <span style="text-decoration: underline;">Hostile</span>
+        </p>
+        <p style="text-align: center;">
+          <span style="text-decoration: underline;">Tame it with rotten flesh</span>
+        </p>
+        <p style="text-align: center;">
+          <span style="text-decoration: underline;">Eats raw flesh</span>
+        </p>
+        <br>
+        <h3 style="text-align: left;">Creature: Deer</h3>
+        <p style="text-align: center;">
+          <img style="display: block; margin-left: auto; margin-right: auto;" src="https://media.forgecdn.net/attachments/description/1639128/description_06f623af-f617-4db9-857d-d5ce1d1d6302.jpg"
+               alt="Deer" width="60%" height="auto">
+        </p>
+        <br>
+        <p style="text-align: center;">
+          <span style="text-decoration: underline;">Created from goat and cow DNA</span>
+        </p>
+        <p style="text-align: center;">
+          <span style="text-decoration: underline;">Behaves like a sheep</span>
+        </p>
+        <br>
+        <h3 style="text-align: left;">Creature: Dodo</h3>
+        <p style="text-align: center;">
+          <img style="display: block; margin-left: auto; margin-right: auto;" src="https://media.forgecdn.net/attachments/description/1639128/description_92d4db56-6ea7-42d6-8a02-730fd8da343b.jpg"
+               alt="Dodo" width="60%" height="auto">
+        </p>
+        <br>
+        <p style="text-align: center;">
+          <span style="text-decoration: underline;">Chicken-like bird</span>
+        </p>
+        <p style="text-align: center;">
+          <span style="text-decoration: underline;">May get buffs in a later update</span>
+        </p>
+        <br>
+        <h3 style="text-align: left;">Creature: Dorudon</h3>
+        <p style="text-align: center;">
+          <img style="display: block; margin-left: auto; margin-right: auto;" src="https://media.forgecdn.net/attachments/description/1639128/description_8c71ae36-5cf6-471c-8a05-02022a424710.jpg"
+               alt="Dorudon" width="60%" height="auto">
+        </p>
+        <br>
+        <p style="text-align: center;">
+          <span style="text-decoration: underline;">An early ancestor of dolphins</span>
+        </p>
+        <p style="text-align: center;">
+          <span style="text-decoration: underline;">Work in progress</span>
+        </p>
+        <br>
+        <p style="text-align: center;">
+          <span style="text-decoration: underline;">More creatures are planned, join the Discord to follow the updates</span>
+        </p>
+        <br>
+        <h2 style="text-align: center;">Click on image to join</h2><br>
+        <p style="text-align: center;">
+          <a href="https://discord.gg/cywgrpgDGQ" target="_blank" rel="nofollow noopener">
+            <img src="https://media.forgecdn.net/attachments/description/1385396/description_b614caa7-16e1-4f2f-96b9-e41f233518de.png" alt="Join the Discord server" width="80%" height="auto">
+          </a>
+        </p>
+      </section>
+
+      <!-- Features -->
+      <section class="card features">
+        <h2>Features</h2><br>
+        <ul>
+          <li>Revive extinct creatures from the DNA of present-day mobs</li>
+          <li>Rideable Dire Wolf and Smilodon</li>
+          <li>Tameable Smilodon and Velociraptor</li>
+          <li>Gene Bench block, unlocked with a glass bottle</li>
+          <li>More creatures planned</li>
+        </ul>
+      </section>
+
+      <!-- Addon Info -->
+      <section class="card">
+        <h2>Addon Info</h2><br>
+        <div class="info-grid">
+          <div class="info-box"><strong>Game Version:</strong><br> Minecraft Bedrock</div>
+          <div class="info-box"><strong>Category:</strong><br> Bedrock Addon</div>
+          <div class="info-box"><strong>Creator:</strong><br> Strawberry Productions</div>
+          <div class="info-box"><strong>Status:</strong><br> In development</div>
+        </div>
+      </section>
+
+      <!-- Download -->
+      <section class="card download">
+        <h2>Download</h2><br>
+        <p>Get the latest version below:</p>
+        <!-- 👉 PUT YOUR DOWNLOAD LINK IN THE href BELOW -->
+        <a href="https://your-download-link-for-answer-to-extinction" target="_blank">Download</a>
+        <br><br>
+        <a href="../index.html">⬅ Back to Home</a>
+      </section>
+    </main>
+
+    <footer>
+      <p>Not affiliated with Mojang. Fan-made project.</p>
+    </footer>
+
+  </div>
+  <!-- End main-scroll -->
+
+</body>
+</html>

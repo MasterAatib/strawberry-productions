@@ -5,6 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TYBW-RP | Bleach Thousand Year Blood War Resource Pack</title>
 
+  <!-- SEO:START -->
+  <meta name="description" content="An advanced UI resource pack for Minecraft Bedrock themed on Bleach: Thousand-Year Blood War.">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="canonical" href="https://masteraatib.github.io/strawberry-productions/pages/tybw-rp.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../images/favicon-192.png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <meta property="og:site_name" content="Strawberry Productions">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TYBW RP | Bleach: Thousand-Year Blood War Resource Pack">
+  <meta property="og:description" content="An advanced UI resource pack for Minecraft Bedrock themed on Bleach: Thousand-Year Blood War.">
+  <meta property="og:url" content="https://masteraatib.github.io/strawberry-productions/pages/tybw-rp.html">
+  <meta property="og:image" content="https://masteraatib.github.io/strawberry-productions/images/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Strawberry Productions logo with the tagline “If you can dream it, we can build it.”">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TYBW RP | Bleach: Thousand-Year Blood War Resource Pack">
+  <meta name="twitter:description" content="An advanced UI resource pack for Minecraft Bedrock themed on Bleach: Thousand-Year Blood War.">
+  <meta name="twitter:image" content="https://masteraatib.github.io/strawberry-productions/images/og-image.jpg">
+  <meta name="twitter:image:alt" content="Strawberry Productions logo with the tagline “If you can dream it, we can build it.”">
+  <!-- SEO:END -->
   <!-- Google Font (Genshin-like vibe kept for consistency) -->
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 
@@ -190,7 +214,7 @@
     .screenshot-track img {
       flex: 0 0 100%;
       width: 100%;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 20.5 / 9;
       object-fit: cover;
       border-radius: 12px;
       border: 1px solid #1f2933;
@@ -316,6 +340,56 @@
       .carousel-btn.left  { left: -5px; }
       .carousel-btn.right { right: -5px; }
     }
+    /* ===== HERO (title + background image) — same look as genshin_x_craft.html =====
+       👉 To change the picture, replace the url(...) below with your own image. */
+    .page-hero {
+      position: relative;
+      background: url("https://media.forgecdn.net/attachments/2142/229/1000066381-jpg.jpg") center/cover no-repeat;
+      min-height: 15vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 100px 20px 60px;
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.1);
+      z-index: 1;
+    }
+
+    .page-hero .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 20px;
+    }
+
+    .page-hero .hero-content h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 3rem;
+      color: #fff;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+      margin: 0 0 10px;
+    }
+
+    .page-hero .hero-content p {
+      font-size: 1.2rem;
+      color: #e2e8f0;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+      margin: 0;
+    }
+
+    @media (max-width: 600px) {
+      .page-hero .hero-content h1 { font-size: 2.2rem; }
+      .page-hero .hero-content p { font-size: 1rem; }
+    }
+    /* ===== END HERO ===== */
   </style>
 </head>
 <body>
@@ -331,6 +405,17 @@
         <img src="../images/title.png" alt="TYBW-RP" class="nav-title" />
       </div>
     </nav>
+
+    <!-- HERO:START -->
+    <header class="page-hero">
+      <div class="hero-content">
+        <h1>TYBW-RP</h1>
+        <p>Bleach: Thousand Year Blood War – Resource Pack</p>
+      </div>
+    </header>
+    <!-- HERO:END -->
+
+
 
     <main class="container">
 
