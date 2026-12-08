@@ -5,6 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Strawberry Productions</title>
 
+  <!-- SEO:START -->
+  <meta name="description" content="Minecraft Bedrock addons, maps and texture packs by Strawberry Productions: Genshin X Craft, Coldwheels, Beyblade, Answer to Extinction, Time Machine and more. If you can dream it, we can build it.">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="canonical" href="https://masteraatib.github.io/strawberry-productions/">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta property="og:site_name" content="Strawberry Productions">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Strawberry Productions | Minecraft Bedrock Addons, Maps &amp; Texture Packs">
+  <meta property="og:description" content="Minecraft Bedrock addons, maps and texture packs by Strawberry Productions: Genshin X Craft, Coldwheels, Beyblade, Answer to Extinction, Time Machine and more. If you can dream it, we can build it.">
+  <meta property="og:url" content="https://masteraatib.github.io/strawberry-productions/">
+  <meta property="og:image" content="https://masteraatib.github.io/strawberry-productions/images/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Strawberry Productions logo with the tagline “If you can dream it, we can build it.”">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Strawberry Productions | Minecraft Bedrock Addons, Maps &amp; Texture Packs">
+  <meta name="twitter:description" content="Minecraft Bedrock addons, maps and texture packs by Strawberry Productions: Genshin X Craft, Coldwheels, Beyblade, Answer to Extinction, Time Machine and more. If you can dream it, we can build it.">
+  <meta name="twitter:image" content="https://masteraatib.github.io/strawberry-productions/images/og-image.jpg">
+  <meta name="twitter:image:alt" content="Strawberry Productions logo with the tagline “If you can dream it, we can build it.”">
+  <!-- SEO:END -->
     <!-- Fuse.js for fuzzy search -->
     <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
 
@@ -364,6 +388,12 @@
             background: #e0294c;
         }
 
+        /* Uniform 16:9 thumbnail for cards whose source image has a different shape */
+        .addon-card img.thumb-wide {
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+        }
+
         /* Hide cards not matching search */
         .addon-card.hidden {
             display: none;
@@ -564,11 +594,11 @@
             </div>
 
             <!-- Card 2 -->
-            <div class="addon-card" data-title="Coldwheels" data-desc="Adds drivable Hot Wheels style cars to your Minecraft world.">
+            <div class="addon-card" data-title="Coldwheels" data-desc="Futuristic cars with no friction, no heat and low lag, built for low-end devices.">
                 <img src="images/coldwheels/coldwheels.png" alt="Coldwheels" />
                 <div class="card-content">
                     <h3>Coldwheels</h3>
-                    <p class="description">Adds drivable Hot Wheels style cars to your Minecraft world.</p>
+                    <p class="description">Futuristic cars with no friction, no heat and low lag, built for low-end devices.</p>
                     <a href="pages/coldwheels.html" class="view-btn">View Addon</a>
                 </div>
             </div>
@@ -594,47 +624,74 @@
             </div>
 
             <!-- Card 5 -->
-            <div class="addon-card" data-title="Another Addon" data-desc="Short description goes here – just edit this text.">
-                <img src="https://media.forgecdn.net/attachments/1330/588/untitled64_20250920214149.png" alt="Another Addon" />
+            <div class="addon-card" data-title="Beyblade Classic" data-desc="Classic Beyblades for Minecraft Bedrock: browse every team and compare each beyblade’s power level.">
+                <img src="https://media.forgecdn.net/attachments/1330/588/untitled64_20250920214149.png" alt="Beyblade Classic" loading="lazy" />
                 <div class="card-content">
-                    <h3>Beyblade</h3>
-                    <p class="description">Short description goes here – just edit this text.</p>
-                    <a href="pages/new_addon.html" class="view-btn">View Addon</a>
+                    <h3>Beyblade Classic</h3>
+                    <p class="description">Classic Beyblades for Minecraft Bedrock: browse every team and compare each beyblade’s power level.</p>
+                    <a href="pages/beyblade.html" class="view-btn">View Addon</a>
                 </div>
             </div>
 
             <!-- Card 6 -->
-            <div class="addon-card" data-title="Another Addon" data-desc="Short description goes here – just edit this text.">
-                <img src="https://media.forgecdn.net/attachments/2142/229/1000066381-jpg.jpg" alt="Another Addon" />
+            <div class="addon-card" data-title="TYBW RP" data-desc="An advanced UI based on the Bleach: Thousand-Year Blood War theme.">
+                <img src="https://media.forgecdn.net/attachments/2142/229/1000066381-jpg.jpg" alt="TYBW RP" loading="lazy" />
                 <div class="card-content">
                     <h3>TYBW RP</h3>
-                    <p class="description">Short description goes here – just edit this text.</p>
+                    <p class="description">An advanced UI based on the Bleach: Thousand-Year Blood War theme.</p>
                     <a href="pages/tybw-rp.html" class="view-btn">View Addon</a>
                 </div>
             </div>
 
-            <!-- Card 5 -->
-            <div class="addon-card" data-title="Another Addon" data-desc="Short description goes here – just edit this text.">
-                <img src="https://media.forgecdn.net/attachments/2018/756/a2e_thumbnail_2-png.png" alt="Another Addon" />
+            <!-- Card 7 -->
+            <div class="addon-card" data-title="Answer to Extinction" data-desc="Uses the DNA of existing mobs to bring extinct creatures like the Dire Wolf and Smilodon back to life.">
+                <img src="https://media.forgecdn.net/attachments/2018/756/a2e_thumbnail_2-png.png" alt="Answer to Extinction" loading="lazy" />
                 <div class="card-content">
                     <h3>Answer to Extinction</h3>
-                    <p class="description">Short description goes here – just edit this text.</p>
+                    <p class="description">Uses the DNA of existing mobs to bring extinct creatures like the Dire Wolf and Smilodon back to life.</p>
                     <a href="pages/answer-to-extinction.html" class="view-btn">View Addon</a>
                 </div>
             </div>
 
-            <!-- Card 5 -->
-            <div class="addon-card" data-title="Another Addon" data-desc="Short description goes here – just edit this text.">
-                <img src="images/mcog/player_like_npc.png" alt="Another Addon" />
+            <!-- Card 8 -->
+            <div class="addon-card" data-title="Player like NPC" data-desc="A texture pack that makes the default NPC look like a human player standing in one place.">
+                <img src="images/mcog/player_like_npc.png" alt="Player like NPC" loading="lazy" />
                 <div class="card-content">
-                    <h3>Another Addon</h3>
-                    <p class="description">Short description goes here – just edit this text.</p>
-                    <a href="pages/new_addon.html" class="view-btn">View Addon</a>
+                    <h3>Player like NPC</h3>
+                    <p class="description">A texture pack that makes the default NPC look like a human player standing in one place.</p>
+                    <a href="pages/player-like-npc.html" class="view-btn">View Addon</a>
                 </div>
             </div>
 
+            <!-- Card 9 -->
+            <div class="addon-card" data-title="Time Machine" data-desc="Travel through time with the Time Watch into Burning Earth, Pre-Jurassic, Jurassic and Ice Age dimensions.">
+                <img class="thumb-wide" src="https://media.forgecdn.net/attachments/description/null/description_2e1b2beb-9119-47a9-bd99-77c88470d589.png" alt="Time Machine" loading="lazy" />
+                <div class="card-content">
+                    <h3>Time Machine</h3>
+                    <p class="description">Travel through time with the Time Watch into Burning Earth, Pre-Jurassic, Jurassic and Ice Age dimensions.</p>
+                    <a href="pages/time-machine.html" class="view-btn">View Addon</a>
+                </div>
+            </div>
 
+            <!-- Card 10 -->
+            <div class="addon-card" data-title="Elemental Spin Tops (Anime)" data-desc="Anime-style spin tops with 7 elements. Battle them out and stop the 3 Boss Beyblades.">
+                <img class="thumb-wide" src="https://media.forgecdn.net/attachments/1328/123/new-project-3-c7b0318.gif" alt="Elemental Spin Tops (Anime)" loading="lazy" />
+                <div class="card-content">
+                    <h3>Elemental Spin Tops (Anime)</h3>
+                    <p class="description">Anime-style spin tops with 7 elements. Battle them out and stop the 3 Boss Beyblades.</p>
+                    <a href="pages/elemental-beyblade.html" class="view-btn">View Addon</a>
+                </div>
+            </div>
 
+            <!-- Card 11 -->
+            <div class="addon-card" data-title="Tournament of Power RP" data-desc="A Dragon Ball Super inspired resource pack that restyles your menus and loading screens.">
+                <img class="thumb-wide" src="https://media.forgecdn.net/attachments/description/1342706/description_77d3a63d-f1e5-400c-b62b-be00402cac58.png" alt="Tournament of Power RP" loading="lazy" />
+                <div class="card-content">
+                    <h3>Tournament of Power RP</h3>
+                    <p class="description">A Dragon Ball Super inspired resource pack that restyles your menus and loading screens.</p>
+                    <a href="pages/tournament-of-power-rp.html" class="view-btn">View Addon</a>
+                </div>
+            </div>
 
             <!-- No results message -->
             <div class="no-results" id="noResults">No addons found. Try a different keyword!</div>
