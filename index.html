@@ -31,6 +31,8 @@
   <!-- SEO:END -->
     <!-- Fuse.js for fuzzy search -->
     <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
+    <!-- Download / star counts (edit js/data.js to update the cards and the sorting) -->
+    <script src="js/data.js"></script>
 
     <style>
         /* ---------- RESET ---------- */
@@ -342,11 +344,15 @@
             opacity: 1;
         }
 
+        /* Thumbnail is locked to 16:9; any source image is cropped to fit */
         .addon-card img {
             width: 100%;
             height: auto;
+            aspect-ratio: 16 / 9;
             object-fit: cover;
+            object-position: center;
             display: block;
+            background: #0d1117;
         }
 
         .card-content {
@@ -371,6 +377,48 @@
             flex: 1;
         }
 
+        /* Download + star pills (filled in from js/data.js) */
+        .card-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .stat-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 12px;
+            background: #0d1117;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 10px;
+            color: #e5e7eb;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1;
+            white-space: nowrap;
+            cursor: default;
+        }
+
+        .stat-pill .ico {
+            font-size: 14px;
+            line-height: 1;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
         .card-content .view-btn {
             display: block;
             text-align: center;
@@ -388,10 +436,94 @@
             background: #e0294c;
         }
 
-        /* Uniform 16:9 thumbnail for cards whose source image has a different shape */
-        .addon-card img.thumb-wide {
-            aspect-ratio: 16 / 9;
-            object-fit: cover;
+        /* ---------- SORT TOOLBAR ---------- */
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 6px 5% 22px;
+        }
+
+        .sort-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .sort-label {
+            color: #9ca3af;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .sort-chips {
+            display: flex;
+            gap: 4px;
+            padding: 4px;
+            background: #161b22;
+            border: 1px solid #2d333b;
+            border-radius: 12px;
+        }
+
+        .sort-chip {
+            appearance: none;
+            border: none;
+            background: transparent;
+            color: #c9d1d9;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 9px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+        }
+
+        .sort-chip:hover {
+            background: rgba(255, 255, 255, 0.07);
+            color: #fff;
+        }
+
+        .sort-chip:focus-visible {
+            outline: 2px solid #ff2e55;
+            outline-offset: 2px;
+        }
+
+        .sort-chip.active {
+            background: #ff2e55;
+            color: #fff;
+            box-shadow: 0 2px 12px rgba(255, 46, 85, 0.35);
+        }
+
+        .result-count {
+            color: #9ca3af;
+            font-size: 14px;
+        }
+
+        .result-count strong {
+            color: #fff;
+        }
+
+        /* Soft fade-in when the order changes */
+        .addon-list.reorder .addon-card {
+            animation: cardIn 0.35s ease backwards;
+        }
+
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .addon-list.reorder .addon-card { animation: none; }
         }
 
         /* Hide cards not matching search */
@@ -502,8 +634,31 @@
                 padding: 0 5% 40px;
             }
 
-            .addon-card img {
-                height: auto;
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+                padding: 4px 5% 18px;
+            }
+
+            .sort-group {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+
+            .sort-chips {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .sort-chip {
+                padding: 10px 8px;
+                text-align: center;
+            }
+
+            .result-count {
+                text-align: center;
             }
         }
 
@@ -580,11 +735,25 @@
             </a>
         </div>
 
+        <!-- ===== SORT TOOLBAR ===== -->
+        <div class="toolbar" id="toolbar">
+            <div class="sort-group" role="group" aria-label="Sort addons">
+                <span class="sort-label">Sort by</span>
+                <div class="sort-chips">
+                    <button type="button" class="sort-chip active" data-sort="recommended" aria-pressed="true">Recommended</button>
+                    <button type="button" class="sort-chip" data-sort="downloads" aria-pressed="false">Most downloaded</button>
+                    <button type="button" class="sort-chip" data-sort="likes" aria-pressed="false">Most liked</button>
+                    <button type="button" class="sort-chip" data-sort="az" aria-pressed="false">A to Z</button>
+                </div>
+            </div>
+            <div class="result-count" id="resultCount" aria-live="polite"></div>
+        </div>
+
         <!-- ===== ADDON GRID ===== -->
         <div class="addon-list" id="addonGrid">
 
             <!-- Card 1 -->
-            <div class="addon-card" data-title="Genshin X Craft" data-desc="An epic Genshin Impact themed addon with new weapons, mobs and biomes.">
+            <div class="addon-card" data-id="genshin-x-craft" data-title="Genshin X Craft" data-desc="An epic Genshin Impact themed addon with new weapons, mobs and biomes.">
                 <img src="images/genshin/Genshin_x_Craft_thumbnail.webp" alt="Genshin X Craft" />
                 <div class="card-content">
                     <h3>Genshin X Craft</h3>
@@ -594,57 +763,7 @@
             </div>
 
             <!-- Card 2 -->
-            <div class="addon-card" data-title="Coldwheels" data-desc="Futuristic cars with no friction, no heat and low lag, built for low-end devices.">
-                <img src="images/coldwheels/coldwheels.png" alt="Coldwheels" />
-                <div class="card-content">
-                    <h3>Coldwheels</h3>
-                    <p class="description">Futuristic cars with no friction, no heat and low lag, built for low-end devices.</p>
-                    <a href="pages/coldwheels.html" class="view-btn">View Addon</a>
-                </div>
-            </div>
-
-            <!-- Card 3 -->
-            <div class="addon-card" data-title="Starter House" data-desc="Spawn in a fully furnished survival house right when you start.">
-                <img src="images/house/starter_house.png" alt="Starter House" />
-                <div class="card-content">
-                    <h3>Starter House</h3>
-                    <p class="description">Spawn in a fully furnished survival house right when you start.</p>
-                    <a href="pages/starter_house.html" class="view-btn">View Addon</a>
-                </div>
-            </div>
-
-            <!-- Card 4 -->
-            <div class="addon-card" data-title="Tournament of Power" data-desc="A Dragon Ball Super themed Map.">
-                <img src="images/top/top.png" alt="Tournament of Power" />
-                <div class="card-content">
-                    <h3>Tournament of Power</h3>
-                    <p class="description">A Dragon Ball Super themed Map.</p>
-                    <a href="pages/top.html" class="view-btn">View Addon</a>
-                </div>
-            </div>
-
-            <!-- Card 5 -->
-            <div class="addon-card" data-title="Beyblade Classic" data-desc="Classic Beyblades for Minecraft Bedrock: browse every team and compare each beyblade’s power level.">
-                <img src="https://media.forgecdn.net/attachments/1330/588/untitled64_20250920214149.png" alt="Beyblade Classic" loading="lazy" />
-                <div class="card-content">
-                    <h3>Beyblade Classic</h3>
-                    <p class="description">Classic Beyblades for Minecraft Bedrock: browse every team and compare each beyblade’s power level.</p>
-                    <a href="pages/beyblade.html" class="view-btn">View Addon</a>
-                </div>
-            </div>
-
-            <!-- Card 6 -->
-            <div class="addon-card" data-title="TYBW RP" data-desc="An advanced UI based on the Bleach: Thousand-Year Blood War theme.">
-                <img src="https://media.forgecdn.net/attachments/2142/229/1000066381-jpg.jpg" alt="TYBW RP" loading="lazy" />
-                <div class="card-content">
-                    <h3>TYBW RP</h3>
-                    <p class="description">An advanced UI based on the Bleach: Thousand-Year Blood War theme.</p>
-                    <a href="pages/tybw-rp.html" class="view-btn">View Addon</a>
-                </div>
-            </div>
-
-            <!-- Card 7 -->
-            <div class="addon-card" data-title="Answer to Extinction" data-desc="Uses the DNA of existing mobs to bring extinct creatures like the Dire Wolf and Smilodon back to life.">
+             <div class="addon-card" data-id="answer-to-extinction" data-title="Answer to Extinction" data-desc="Uses the DNA of existing mobs to bring extinct creatures like the Dire Wolf and Smilodon back to life.">
                 <img src="https://media.forgecdn.net/attachments/2018/756/a2e_thumbnail_2-png.png" alt="Answer to Extinction" loading="lazy" />
                 <div class="card-content">
                     <h3>Answer to Extinction</h3>
@@ -653,8 +772,78 @@
                 </div>
             </div>
 
+            <!-- Card 3 -->
+            <div class="addon-card" data-id="tournament-of-power" data-title="Tournament of Power" data-desc="A Dragon Ball Super themed Map.">
+                <img src="images/top/top.png" alt="Tournament of Power" />
+                <div class="card-content">
+                    <h3>Tournament of Power</h3>
+                    <p class="description">A Dragon Ball Super themed Map.</p>
+                    <a href="pages/top.html" class="view-btn">View Addon</a>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="addon-card" data-id="tybw-rp" data-title="TYBW RP" data-desc="An advanced UI based on the Bleach: Thousand-Year Blood War theme.">
+                <img src="https://media.forgecdn.net/attachments/2142/229/1000066381-jpg.jpg" alt="TYBW RP" loading="lazy" />
+                <div class="card-content">
+                    <h3>TYBW RP</h3>
+                    <p class="description">An advanced UI based on the Bleach: Thousand-Year Blood War theme.</p>
+                    <a href="pages/tybw-rp.html" class="view-btn">View Addon</a>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="addon-card" data-id="elemental-spin-tops" data-title="Elemental Spin Tops (Anime)" data-desc="Anime-style spin tops with 7 elements. Battle them out and stop the 3 Boss Beyblades.">
+                <img src="https://media.forgecdn.net/attachments/1328/123/new-project-3-c7b0318.gif" alt="Elemental Spin Tops (Anime)" loading="lazy" />
+                <div class="card-content">
+                    <h3>Elemental Spin Tops (Anime)</h3>
+                    <p class="description">Anime-style spin tops with 7 elements. Battle them out and stop the 3 Boss Beyblades.</p>
+                    <a href="pages/elemental-beyblade.html" class="view-btn">View Addon</a>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="addon-card" data-id="starter-house" data-title="Starter House" data-desc="Spawn in a fully furnished survival house right when you start.">
+                <img src="images/house/starter_house.png" alt="Starter House" />
+                <div class="card-content">
+                    <h3>Starter House</h3>
+                    <p class="description">Spawn in a fully furnished survival house right when you start.</p>
+                    <a href="pages/starter_house.html" class="view-btn">View Addon</a>
+                </div>
+            </div>
+
+            <!-- Card 7 -->
+            <div class="addon-card" data-id="time-machine" data-title="Time Machine" data-desc="Travel through time with the Time Watch into Burning Earth, Pre-Jurassic, Jurassic and Ice Age dimensions.">
+                <img src="https://media.forgecdn.net/attachments/description/null/description_2e1b2beb-9119-47a9-bd99-77c88470d589.png" alt="Time Machine" loading="lazy" />
+                <div class="card-content">
+                    <h3>Time Machine</h3>
+                    <p class="description">Travel through time with the Time Watch into Burning Earth, Pre-Jurassic, Jurassic and Ice Age dimensions.</p>
+                    <a href="pages/time-machine.html" class="view-btn">View Addon</a>
+                </div>
+            </div>
+
             <!-- Card 8 -->
-            <div class="addon-card" data-title="Player like NPC" data-desc="A texture pack that makes the default NPC look like a human player standing in one place.">
+            <div class="addon-card" data-id="tournament-of-power-rp" data-title="Tournament of Power RP" data-desc="A Dragon Ball Super inspired resource pack that restyles your menus and loading screens.">
+                <img src="https://media.forgecdn.net/attachments/description/1342706/description_77d3a63d-f1e5-400c-b62b-be00402cac58.png" alt="Tournament of Power RP" loading="lazy" />
+                <div class="card-content">
+                    <h3>Tournament of Power RP</h3>
+                    <p class="description">A Dragon Ball Super inspired resource pack that restyles your menus and loading screens.</p>
+                    <a href="pages/tournament-of-power-rp.html" class="view-btn">View Addon</a>
+                </div>
+            </div>
+
+            <!-- Card 9 -->
+            <div class="addon-card" data-id="beyblade-classic" data-title="Beyblade Classic" data-desc="Classic Beyblades for Minecraft Bedrock: browse every team and compare each beyblade’s power level.">
+                <img src="https://media.forgecdn.net/attachments/1330/588/untitled64_20250920214149.png" alt="Beyblade Classic" loading="lazy" />
+                <div class="card-content">
+                    <h3>Beyblade Classic</h3>
+                    <p class="description">Classic Beyblades for Minecraft Bedrock: browse every team and compare each beyblade’s power level.</p>
+                    <a href="pages/beyblade.html" class="view-btn">View Addon</a>
+                </div>
+            </div>
+
+            <!-- Card 10 -->
+            <div class="addon-card" data-id="player-like-npc" data-title="Player like NPC" data-desc="A texture pack that makes the default NPC look like a human player standing in one place.">
                 <img src="images/mcog/player_like_npc.png" alt="Player like NPC" loading="lazy" />
                 <div class="card-content">
                     <h3>Player like NPC</h3>
@@ -663,33 +852,13 @@
                 </div>
             </div>
 
-            <!-- Card 9 -->
-            <div class="addon-card" data-title="Time Machine" data-desc="Travel through time with the Time Watch into Burning Earth, Pre-Jurassic, Jurassic and Ice Age dimensions.">
-                <img class="thumb-wide" src="https://media.forgecdn.net/attachments/description/null/description_2e1b2beb-9119-47a9-bd99-77c88470d589.png" alt="Time Machine" loading="lazy" />
-                <div class="card-content">
-                    <h3>Time Machine</h3>
-                    <p class="description">Travel through time with the Time Watch into Burning Earth, Pre-Jurassic, Jurassic and Ice Age dimensions.</p>
-                    <a href="pages/time-machine.html" class="view-btn">View Addon</a>
-                </div>
-            </div>
-
-            <!-- Card 10 -->
-            <div class="addon-card" data-title="Elemental Spin Tops (Anime)" data-desc="Anime-style spin tops with 7 elements. Battle them out and stop the 3 Boss Beyblades.">
-                <img class="thumb-wide" src="https://media.forgecdn.net/attachments/1328/123/new-project-3-c7b0318.gif" alt="Elemental Spin Tops (Anime)" loading="lazy" />
-                <div class="card-content">
-                    <h3>Elemental Spin Tops (Anime)</h3>
-                    <p class="description">Anime-style spin tops with 7 elements. Battle them out and stop the 3 Boss Beyblades.</p>
-                    <a href="pages/elemental-beyblade.html" class="view-btn">View Addon</a>
-                </div>
-            </div>
-
             <!-- Card 11 -->
-            <div class="addon-card" data-title="Tournament of Power RP" data-desc="A Dragon Ball Super inspired resource pack that restyles your menus and loading screens.">
-                <img class="thumb-wide" src="https://media.forgecdn.net/attachments/description/1342706/description_77d3a63d-f1e5-400c-b62b-be00402cac58.png" alt="Tournament of Power RP" loading="lazy" />
+            <div class="addon-card" data-id="coldwheels" data-title="Coldwheels" data-desc="Futuristic cars with no friction, no heat and low lag, built for low-end devices.">
+                <img src="images/coldwheels/coldwheels.png" alt="Coldwheels" />
                 <div class="card-content">
-                    <h3>Tournament of Power RP</h3>
-                    <p class="description">A Dragon Ball Super inspired resource pack that restyles your menus and loading screens.</p>
-                    <a href="pages/tournament-of-power-rp.html" class="view-btn">View Addon</a>
+                    <h3>Coldwheels</h3>
+                    <p class="description">Futuristic cars with no friction, no heat and low lag, built for low-end devices.</p>
+                    <a href="pages/coldwheels.html" class="view-btn">View Addon</a>
                 </div>
             </div>
 
@@ -730,27 +899,124 @@
                 });
             });
 
-            // ---------- FUSE.JS SEARCH ----------
+            // ---------- ADDON STATS (all numbers come from js/data.js) ----------
+            const STATS = (window.ADDON_STATS && typeof window.ADDON_STATS === 'object') ? window.ADDON_STATS : {};
+            if (!window.ADDON_STATS) {
+                console.warn('js/data.js was not loaded: download / star pills are hidden.');
+            }
+
+            function toCount(v) {
+                const n = Number(v);
+                return (v !== null && v !== '' && isFinite(n) && n >= 0) ? n : null;
+            }
+
+            // 10400 -> "10.4 K", 6700 -> "6.7 K", 1250000 -> "1.3 M", 37 -> "37"
+            function compact(n) {
+                if (n < 1000) return String(Math.round(n));
+                const units = [[1e9, 'B'], [1e6, 'M'], [1e3, 'K']];
+                for (let i = 0; i < units.length; i++) {
+                    if (n >= units[i][0]) {
+                        const v = Math.round(n / units[i][0] * 10) / 10;
+                        if (v >= 1000 && i > 0) return '1 ' + units[i - 1][1];   // 999,960 -> "1 M"
+                        return v + ' ' + units[i][1];
+                    }
+                }
+                return String(n);
+            }
+
+            function makePill(kind, icon, value, noun) {
+                const el = document.createElement('span');
+                el.className = 'stat-pill stat-' + kind;
+                if (value !== null) el.title = value.toLocaleString('en-US') + ' ' + noun;
+                const ico = document.createElement('span');
+                ico.className = 'ico';
+                ico.setAttribute('aria-hidden', 'true');
+                ico.textContent = icon;
+                const num = document.createElement('span');
+                num.className = 'num';
+                num.textContent = value === null ? '—' : compact(value);
+                const sr = document.createElement('span');
+                sr.className = 'sr-only';
+                sr.textContent = ' ' + noun;
+                el.append(ico, num, sr);
+                return el;
+            }
+
+            // ---------- CARDS ----------
+            const grid = document.getElementById('addonGrid');
             const cards = document.querySelectorAll('.addon-card');
             const noResults = document.getElementById('noResults');
             const searchInput = document.getElementById('searchInput');
             const searchBtn = document.getElementById('searchBtn');
+            const resultCount = document.getElementById('resultCount');
 
-            // Build data array for Fuse
-            const addonData = [];
-            cards.forEach(card => {
+            // One record per card: search text, original position, stats
+            const items = [];
+            cards.forEach((card, index) => {
                 const title = card.dataset.title || card.querySelector('h3')?.textContent?.trim() || '';
                 const desc = card.dataset.desc || card.querySelector('.description')?.textContent?.trim() || '';
                 const link = card.querySelector('.view-btn')?.getAttribute('href') || '#';
-                addonData.push({
-                    title: title,
-                    desc: desc,
-                    link: link,
-                    element: card
+                const entry = STATS[card.dataset.id];
+
+                let downloads = 0, stars = 0;
+                if (entry && typeof entry === 'object') {
+                    const d = toCount(entry.downloads);
+                    const s = toCount(entry.stars);
+                    downloads = d === null ? 0 : d;
+                    stars = s === null ? 0 : s;
+
+                    const row = document.createElement('div');
+                    row.className = 'card-stats';
+                    row.append(
+                        makePill('downloads', '⬇️', d, 'downloads'),
+                        makePill('stars', '🌟', s, 'likes')
+                    );
+                    const btn = card.querySelector('.view-btn');
+                    btn.parentNode.insertBefore(row, btn);
+                }
+
+                items.push({ title, desc, link, element: card, index, downloads, stars });
+            });
+
+            // ---------- SORTING ----------
+            const sorters = {
+                recommended: (a, b) => a.index - b.index,                                   // the order written in index.html
+                downloads:   (a, b) => b.downloads - a.downloads || b.stars - a.stars || a.index - b.index,
+                likes:       (a, b) => b.stars - a.stars || b.downloads - a.downloads || a.index - b.index,
+                az:          (a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base', numeric: true }) || a.index - b.index
+            };
+            const sortChips = document.querySelectorAll('.sort-chip');
+            let currentSort = 'recommended';
+            let reorderTimer;
+
+            function applySort(animate) {
+                const sorted = items.slice().sort(sorters[currentSort] || sorters.recommended);
+                // Re-append in the new order (keeps keyboard tab order = visual order); the "no results" note stays last
+                sorted.forEach(it => grid.insertBefore(it.element, noResults));
+
+                if (animate) {
+                    grid.classList.remove('reorder');
+                    void grid.offsetWidth;           // restart the CSS animation
+                    grid.classList.add('reorder');
+                    clearTimeout(reorderTimer);
+                    reorderTimer = setTimeout(() => grid.classList.remove('reorder'), 500);
+                }
+            }
+
+            sortChips.forEach(chip => {
+                chip.addEventListener('click', function() {
+                    currentSort = this.dataset.sort;
+                    sortChips.forEach(c => {
+                        const on = c === this;
+                        c.classList.toggle('active', on);
+                        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+                    });
+                    applySort(true);
                 });
             });
 
-            // Fuse options (fuzzy, typo-tolerant)
+            // ---------- FUSE.JS SEARCH ----------
+            // Fuzzy, typo-tolerant. If the Fuse CDN is blocked, falls back to a plain "contains" search.
             const fuseOptions = {
                 keys: [
                     { name: 'title', weight: 3 },
@@ -765,7 +1031,26 @@
                 findAllMatches: true
             };
 
-            const fuse = new Fuse(addonData, fuseOptions);
+            let fuse = null;
+            if (typeof Fuse === 'function') {
+                try { fuse = new Fuse(items, fuseOptions); } catch (err) { fuse = null; }
+            }
+
+            function findMatches(query) {
+                if (fuse) return new Set(fuse.search(query).map(r => r.item.element));
+                const q = query.toLowerCase();
+                return new Set(items
+                    .filter(it => (it.title + ' ' + it.desc).toLowerCase().includes(q))
+                    .map(it => it.element));
+            }
+
+            function updateCount(visible) {
+                const total = items.length;
+                const noun = total === 1 ? 'addon' : 'addons';
+                resultCount.innerHTML = (visible === total)
+                    ? '<strong>' + total + '</strong> ' + noun
+                    : 'Showing <strong>' + visible + '</strong> of ' + total + ' ' + noun;
+            }
 
             function performSearch(query) {
                 const trimmed = query.trim();
@@ -774,23 +1059,24 @@
                 if (trimmed.length === 0) {
                     cards.forEach(card => card.classList.remove('hidden'));
                     noResults.classList.remove('show');
+                    updateCount(items.length);
                     return;
                 }
 
-                const results = fuse.search(trimmed);
-                const foundIds = new Set(results.map(r => r.item.element));
+                const found = findMatches(trimmed);
 
-                let anyVisible = false;
+                let visible = 0;
                 cards.forEach(card => {
-                    if (foundIds.has(card)) {
+                    if (found.has(card)) {
                         card.classList.remove('hidden');
-                        anyVisible = true;
+                        visible++;
                     } else {
                         card.classList.add('hidden');
                     }
                 });
 
-                noResults.classList.toggle('show', !anyVisible);
+                noResults.classList.toggle('show', visible === 0);
+                updateCount(visible);
             }
 
             // Live search on input (with debounce)
@@ -815,11 +1101,12 @@
                 }
             });
 
-            // Initial state: show all
-            cards.forEach(card => card.classList.remove('hidden'));
-            noResults.classList.remove('show');
+            // Initial state: default order, show all
+            applySort(false);
+            performSearch(searchInput.value);
 
-            console.log('🔍 Fuse.js search ready — ' + addonData.length + ' addons indexed.');
+            console.log('🔍 Search + sorting ready — ' + items.length + ' addons, ' +
+                Object.keys(STATS).length + ' with stats from js/data.js.');
 
         })();
     </script>
