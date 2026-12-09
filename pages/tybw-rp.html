@@ -389,6 +389,86 @@
       .page-hero .hero-content h1 { font-size: 2.2rem; }
       .page-hero .hero-content p { font-size: 1rem; }
     }
+
+    /* ---- Hero video (../images/tybw.webm) ----
+       The image above stays underneath as the fallback: it is what shows while the
+       video loads, if the file is missing, or if the visitor prefers reduced motion. */
+    .page-hero.has-video {
+      min-height: clamp(260px, 38vw, 520px);
+      overflow: hidden;
+    }
+
+    .page-hero.has-video::after {
+      background: rgba(2, 6, 23, 0.3);   /* slightly darker so the title stays readable on video */
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-video-toggle {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px 9px 12px;
+      min-height: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      background: rgba(2, 6, 23, 0.6);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+    }
+
+    .hero-video-toggle:hover {
+      background: rgba(2, 6, 23, 0.85);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-video-toggle:active { transform: scale(0.95); }
+
+    .hero-video-toggle:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .hero-video-toggle svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      flex: none;
+    }
+
+    /* show the icon + label that matches the current state */
+    .hero-video-toggle .ico-play,
+    .hero-video-toggle .lbl-play { display: none; }
+    .hero-video-toggle.is-paused .ico-play,
+    .hero-video-toggle.is-paused .lbl-play { display: inline; }
+    .hero-video-toggle.is-paused .ico-pause,
+    .hero-video-toggle.is-paused .lbl-pause { display: none; }
+    .hero-video-toggle.is-paused .ico-play { display: block; }
+
+    @media (max-width: 600px) {
+      .hero-video-toggle { right: 10px; bottom: 10px; }
+    }
     /* ===== END HERO ===== */
   </style>
 </head>
@@ -399,19 +479,30 @@
 
     <!-- Sticky Navbar -->
     <nav class="navbar-top">
-      <div class="nav-logo-link" onclick="window.close()">
+      <a href="../index.html" class="nav-logo-link">
         <!-- Placeholder logo – replace with your actual TYBW-RP logo -->
         <img src="../images/strawberryicon.png" alt="TYBW-RP" class="nav-icon" />
         <img src="../images/title.png" alt="TYBW-RP" class="nav-title" />
-      </div>
+      </a>
     </nav>
 
     <!-- HERO:START -->
-    <header class="page-hero">
+    <header class="page-hero has-video" id="pageHero">
+      <!-- 👉 Video file: upload it to  images/tybw.webm  (or change the src below) -->
+      <video class="hero-video" id="heroVideo" src="../images/tybw/tybw.webm"
+             autoplay muted loop playsinline preload="auto" aria-hidden="true" disablepictureinpicture></video>
+
       <div class="hero-content">
         <h1>TYBW-RP</h1>
         <p>Bleach: Thousand Year Blood War – Resource Pack</p>
       </div>
+
+      <button type="button" class="hero-video-toggle" id="heroVideoToggle"
+              aria-label="Pause background video" aria-pressed="false" title="Pause video">
+        <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.2"/><rect x="14" y="4" width="5" height="16" rx="1.2"/></svg>
+        <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>
+        <span class="lbl-pause">Pause</span><span class="lbl-play">Play</span>
+      </button>
     </header>
     <!-- HERO:END -->
 
@@ -659,6 +750,74 @@
         behavior: 'smooth'
       });
     }
+  </script>
+
+  <script>
+    /* ===== Hero video: pause / play ===== */
+    (function () {
+      'use strict';
+
+      var hero   = document.getElementById('pageHero');
+      var video  = document.getElementById('heroVideo');
+      var toggle = document.getElementById('heroVideoToggle');
+      if (!hero || !video || !toggle) return;
+
+      var userPaused = false;   // true once the visitor has pressed Pause themselves
+
+      // Video file missing / unsupported: drop the video and the button, keep the image hero
+      function useImageOnly() {
+        hero.classList.remove('has-video');
+        video.style.display = 'none';
+        toggle.style.display = 'none';
+        try { video.pause(); } catch (e) {}
+      }
+
+      function syncButton() {
+        var paused = video.paused;
+        toggle.classList.toggle('is-paused', paused);
+        toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        toggle.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
+        toggle.title = paused ? 'Play video' : 'Pause video';
+      }
+
+      function tryPlay() {
+        var p = video.play();
+        if (p && typeof p.catch === 'function') p.catch(syncButton);   // autoplay blocked: button shows "Play"
+      }
+
+      video.addEventListener('error', useImageOnly);
+      video.addEventListener('play', syncButton);
+      video.addEventListener('pause', syncButton);
+
+      // the file may already have failed before this script ran
+      if (video.error || video.networkState === 3) { useImageOnly(); return; }
+
+      toggle.addEventListener('click', function () {
+        if (video.paused) { userPaused = false; tryPlay(); }
+        else { userPaused = true; video.pause(); }
+      });
+
+      // Visitors who ask their device for less motion: don't autoplay, one tap to start
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (reduce && reduce.matches) {
+        userPaused = true;
+        video.removeAttribute('autoplay');
+        video.pause();
+      }
+
+      // Save battery: pause while the hero is scrolled out of view, resume when it returns
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (userPaused) return;
+            if (entry.isIntersecting) { if (video.paused) tryPlay(); }
+            else if (!video.paused) { video.pause(); }
+          });
+        }, { threshold: 0.05 }).observe(hero);
+      }
+
+      syncButton();
+    })();
   </script>
 
 </body>
