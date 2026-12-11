@@ -790,7 +790,8 @@
       video.addEventListener('pause', syncButton);
 
       // the file may already have failed before this script ran
-      if (video.error || video.networkState === 3) { useImageOnly(); return; }
+      // (don't test networkState here: it reads 3 while the browser is still picking the source, which would hide a good video)
+      if (video.error) { useImageOnly(); return; }
 
       toggle.addEventListener('click', function () {
         if (video.paused) { userPaused = false; tryPlay(); }

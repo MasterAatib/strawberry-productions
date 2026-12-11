@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <!-- viewport-fit=cover lets the page use env(safe-area-inset-bottom) on notched phones -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>More Tools | Strawberry Productions</title>
+
+  <!-- SEO:START -->
+  <meta name="description" content="More tools and resources from Strawberry Productions for Minecraft Bedrock creators.">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="canonical" href="https://masteraatib.github.io/strawberry-productions/More_tools.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta property="og:site_name" content="Strawberry Productions">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="More Tools | Strawberry Productions">
+  <meta property="og:description" content="More tools and resources from Strawberry Productions for Minecraft Bedrock creators.">
+  <meta property="og:url" content="https://masteraatib.github.io/strawberry-productions/More_tools.html">
+  <meta property="og:image" content="https://masteraatib.github.io/strawberry-productions/images/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Strawberry Productions logo with the tagline “If you can dream it, we can build it.”">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="More Tools | Strawberry Productions">
+  <meta name="twitter:description" content="More tools and resources from Strawberry Productions for Minecraft Bedrock creators.">
+  <meta name="twitter:image" content="https://masteraatib.github.io/strawberry-productions/images/og-image.jpg">
+  <meta name="twitter:image:alt" content="Strawberry Productions logo with the tagline “If you can dream it, we can build it.”">
+  <!-- SEO:END -->
+
+    <style>
+        /* ---------- RESET (same as index.html) ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0d1117;
+            color: white;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+        }
+
+        /* ---------- SCROLLABLE CONTAINER ---------- */
+        .main-scroll {
+            height: 100vh;
+            height: 100dvh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .main-scroll::-webkit-scrollbar { width: 10px; }
+        .main-scroll::-webkit-scrollbar-thumb { background: #ff2e55; border-radius: 20px; }
+        .main-scroll::-webkit-scrollbar-track { background: #161b22; }
+
+        /* ---------- NAVIGATION BAR ---------- */
+        .navbar {
+            background: #111827;
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid rgba(102, 95, 192, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-left .nav-icon,
+        .nav-left .nav-title {
+            height: 60px;
+            width: auto;
+            display: block;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ---------- MORE (⋮) BUTTON & POPUP ---------- */
+        .more-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .more-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 28px;
+            line-height: 1;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+            font-weight: bold;
+        }
+
+        .more-btn:hover { background: rgba(255, 255, 255, 0.08); transform: scale(1.05); }
+        .more-btn:active { transform: scale(0.92); }
+
+        .more-popup {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            background: #161b22;
+            border: 1px solid #2d333b;
+            border-radius: 16px;
+            padding: 10px 0;
+            min-width: 170px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+            opacity: 0;
+            transform: scale(0.92) translateY(-10px);
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 200;
+        }
+
+        .more-popup.open {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+        }
+
+        .more-popup a {
+            display: block;
+            padding: 10px 24px;
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: background 0.15s;
+            border-radius: 6px;
+            margin: 0 8px;
+        }
+
+        .more-popup a:hover { background: rgba(255, 255, 255, 0.06); }
+        .more-popup a[aria-current="page"] { color: #ff2e55; }
+
+        /* ---------- PAGE TITLE ---------- */
+        .page-title {
+            text-align: center;
+            font-size: 30px;
+            line-height: 1.2;
+            padding: 44px 5% 0;
+        }
+
+        .page-title::after {
+            content: '';
+            display: block;
+            width: 44px;
+            height: 3px;
+            margin: 14px auto 0;
+            border-radius: 3px;
+            background: #ff2e55;
+        }
+
+        /* ---------- TOOLS GRID ----------
+           2 images per row.  --tile-ratio is width / height of every image:
+             1 / 2  = tall tiles (current)
+             2 / 1  = wide banners  (then also set --grid-max to about 900px)  */
+        .tools-grid {
+            --tile-ratio: 1 / 2;
+            --grid-max: 520px;
+
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            max-width: var(--grid-max);
+            margin: 32px auto 0;
+            padding: 0 16px;
+        }
+
+        .tool {
+            position: relative;
+            display: block;
+            aspect-ratio: var(--tile-ratio);
+            overflow: hidden;
+            border-radius: 15px;
+            border: 1px solid #2d333b;
+            background: #161b22;
+            text-decoration: none;
+            transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+        }
+
+        .tool img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .tool:hover,
+        .tool:focus-visible {
+            transform: translateY(-5px);
+            border-color: #ff2e55;
+            box-shadow: 0 0 18px rgba(255, 46, 85, 0.45);
+            outline: none;
+        }
+
+        .tool:active { transform: scale(0.98); }
+
+        /* shown automatically while an image file doesn't exist yet */
+        .tool.no-img {
+            display: grid;
+            place-items: center;
+            background: linear-gradient(160deg, #1f2937 0%, #161b22 100%);
+        }
+
+        .tool.no-img::after {
+            content: attr(data-label);
+            color: #6b7280;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        /* ---------- EMPTY SPACE AT THE BOTTOM ---------- */
+        .page-end {
+            height: calc(140px + env(safe-area-inset-bottom, 0px));
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 768px) {
+            .nav-left .nav-icon { height: 40px; }
+            .nav-left .nav-title { height: 32px; }
+            .more-btn { font-size: 26px; padding: 6px 10px; }
+            .more-popup { right: -10px; }
+            .page-title { font-size: 26px; padding-top: 32px; }
+            .tools-grid { gap: 12px; margin-top: 26px; }
+            .page-end { height: calc(180px + env(safe-area-inset-bottom, 0px)); }
+        }
+
+        @media (max-width: 480px) {
+            .nav-left .nav-icon { height: 32px; }
+            .nav-left .nav-title { height: 26px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .main-scroll { scroll-behavior: auto; }
+            .tool, .more-popup { transition: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-scroll">
+
+        <!-- ===== NAVIGATION BAR ===== -->
+        <nav class="navbar">
+            <a class="nav-left" href="index.html" aria-label="Strawberry Productions home">
+                <img src="images/strawberryicon.png" alt="" class="nav-icon" />
+                <img src="images/title.png" alt="Strawberry Productions" class="nav-title" />
+            </a>
+
+            <div class="nav-right">
+                <div class="more-wrapper">
+                    <button class="more-btn" id="moreBtn" aria-label="More" aria-haspopup="true" aria-expanded="false">⋮</button>
+                    <div class="more-popup" id="morePopup">
+                        <a href="index.html">Home</a>
+                        <a href="about_me.html">About</a>
+                        <a href="More_tools.html" aria-current="page">More tools</a>
+                        <a href="Extension.html">Extension</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main>
+            <h1 class="page-title">More Tools</h1>
+
+            <!-- ===== 12 TOOLS, 2 PER ROW =====
+                 For each tile:  1) set href="..." to where it should go
+                                 2) put its picture at images/tools/tool_NN.png (or change the src)
+                 Opening a tool in a new tab? add  target="_blank" rel="noopener"  to the <a>. -->
+            <div class="tools-grid" id="toolsGrid">
+
+            <!-- Tool 01: change href (the link) and the image file -->
+            <a class="tool" href="#" data-label="Tool 01" aria-label="Tool 01">
+                <img src="images/tools/tool_01.png" alt="Tool 01" />
+            </a>
+
+            <!-- Tool 02: change href (the link) and the image file -->
+            <a class="tool" href="#" data-label="Tool 02" aria-label="Tool 02">
+                <img src="images/tools/tool_02.png" alt="Tool 02" />
+            </a>
+
+            <!-- Tool 03: change href (the link) and the image file -->
+            <a class="tool" href="#" data-label="Tool 03" aria-label="Tool 03">
+                <img src="images/tools/tool_03.png" alt="Tool 03" />
+            </a>
+
+            <!-- Tool 04: change href (the link) and the image file -->
+            <a class="tool" href="#" data-label="Tool 04" aria-label="Tool 04">
+                <img src="images/tools/tool_04.png" alt="Tool 04" />
+            </a>
+
+            <!-- Tool 05: change href (the link) and the image file -->
+            <a class="tool" href="#" data-label="Tool 05" aria-label="Tool 05">
+                <img src="images/tools/tool_05.png" alt="Tool 05" loading="lazy" />
+            </a>
+
+            <!-- Tool 06: change href (the link) and the image file -->
+            <a class="tool" href="#" data-label="Tool 06" aria-label="Tool 06">
+                <img src="images/tools/tool_06.png" alt="Tool 06" loading="lazy" />
+            </a>
+
+            <!-- Tool 07: change href (the link) and the image file -->
+            <a class="tool" href="#" data-label="Tool 07" aria-label="Tool 07">
+                <img src="images/tools/tool_07.png" alt="Tool 07" loading="lazy" />
+            </a>
+
+            <!-- Tool 08: change href (the link) and the image file -->
+            <a class="tool" href="#" data-label="Tool 08" aria-label="Tool 08">
+                <img src="images/tools/tool_08.png" alt="Tool 08" loading="lazy" />
+            </a>
+
+            <!-- Tool 09: change href (the link) and the image file -->
+            <a class="tool" href="#" data-label="Tool 09" aria-label="Tool 09">
+                <img src="images/tools/tool_09.png" alt="Tool 09" loading="lazy" />
+            </a>
+
+            <!-- Tool 10: change href (the link) and the image file -->
+            <a class="tool" href="#" data-label="Tool 10" aria-label="Tool 10">
+                <img src="images/tools/tool_10.png" alt="Tool 10" loading="lazy" />
+            </a>
+
+            <!-- Tool 11: change href (the link) and the image file -->
+            <a class="tool" href="#" data-label="Tool 11" aria-label="Tool 11">
+                <img src="images/tools/tool_11.png" alt="Tool 11" loading="lazy" />
+            </a>
+
+            <!-- Tool 12: change href (the link) and the image file -->
+            <a class="tool" href="#" data-label="Tool 12" aria-label="Tool 12">
+                <img src="images/tools/tool_12.png" alt="Tool 12" loading="lazy" />
+            </a>
+
+            </div>
+
+            <!-- Intentionally empty: keeps the last row clear of mobile browser bars. -->
+            <div class="page-end" aria-hidden="true"></div>
+        </main>
+
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // ---------- More (⋮) popup ----------
+            var moreBtn = document.getElementById('moreBtn');
+            var morePopup = document.getElementById('morePopup');
+
+            function setPopup(open) {
+                morePopup.classList.toggle('open', open);
+                moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
+
+            moreBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                setPopup(!morePopup.classList.contains('open'));
+            });
+            document.addEventListener('click', function (e) {
+                if (!morePopup.contains(e.target) && e.target !== moreBtn) setPopup(false);
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') setPopup(false);
+            });
+
+            // ---------- Tiles whose image file doesn't exist yet get a neutral placeholder ----------
+            function noImage(img) {
+                img.parentNode.classList.add('no-img');
+                img.remove();
+            }
+            document.querySelectorAll('.tool img').forEach(function (img) {
+                img.addEventListener('error', function () { noImage(img); });
+                if (img.complete && img.naturalWidth === 0) noImage(img);
+            });
+        })();
+    </script>
+</body>
+</html>

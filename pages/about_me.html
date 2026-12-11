@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <!-- viewport-fit=cover lets the page use env(safe-area-inset-bottom) on notched phones -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>About MasterAatib | Strawberry Productions</title>
+
+  <!-- SEO:START -->
+  <meta name="description" content="MasterAatib is an independent creator passionate about game development, digital creativity and technology, and the maker behind Strawberry Productions.">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="canonical" href="https://masteraatib.github.io/strawberry-productions/about_me.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta property="og:site_name" content="Strawberry Productions">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="About MasterAatib | Strawberry Productions">
+  <meta property="og:description" content="MasterAatib is an independent creator passionate about game development, digital creativity and technology, and the maker behind Strawberry Productions.">
+  <meta property="og:url" content="https://masteraatib.github.io/strawberry-productions/about_me.html">
+  <meta property="og:image" content="https://masteraatib.github.io/strawberry-productions/images/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Strawberry Productions logo with the tagline “If you can dream it, we can build it.”">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About MasterAatib | Strawberry Productions">
+  <meta name="twitter:description" content="MasterAatib is an independent creator passionate about game development, digital creativity and technology, and the maker behind Strawberry Productions.">
+  <meta name="twitter:image" content="https://masteraatib.github.io/strawberry-productions/images/og-image.jpg">
+  <meta name="twitter:image:alt" content="Strawberry Productions logo with the tagline “If you can dream it, we can build it.”">
+  <!-- SEO:END -->
+
+    <style>
+        /* ---------- RESET (same as index.html) ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0d1117;
+            color: white;
+            height: 100vh;
+            height: 100dvh;           /* real visible height on phones (ignores the browser bars) */
+            overflow: hidden;
+        }
+
+        /* ---------- SCROLLABLE CONTAINER ---------- */
+        .main-scroll {
+            height: 100vh;
+            height: 100dvh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .main-scroll::-webkit-scrollbar { width: 10px; }
+        .main-scroll::-webkit-scrollbar-thumb { background: #ff2e55; border-radius: 20px; }
+        .main-scroll::-webkit-scrollbar-track { background: #161b22; }
+
+        /* ---------- NAVIGATION BAR ---------- */
+        .navbar {
+            background: #111827;
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid rgba(102, 95, 192, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-left .nav-icon,
+        .nav-left .nav-title {
+            height: 60px;
+            width: auto;
+            display: block;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ---------- MORE (⋮) BUTTON & POPUP ---------- */
+        .more-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .more-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 28px;
+            line-height: 1;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+            font-weight: bold;
+        }
+
+        .more-btn:hover { background: rgba(255, 255, 255, 0.08); transform: scale(1.05); }
+        .more-btn:active { transform: scale(0.92); }
+
+        .more-popup {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            background: #161b22;
+            border: 1px solid #2d333b;
+            border-radius: 16px;
+            padding: 10px 0;
+            min-width: 170px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+            opacity: 0;
+            transform: scale(0.92) translateY(-10px);
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 200;
+        }
+
+        .more-popup.open {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+        }
+
+        .more-popup a {
+            display: block;
+            padding: 10px 24px;
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: background 0.15s;
+            border-radius: 6px;
+            margin: 0 8px;
+        }
+
+        .more-popup a:hover { background: rgba(255, 255, 255, 0.06); }
+        .more-popup a[aria-current="page"] { color: #ff2e55; }
+
+        /* ---------- HERO: same look as the homepage logo section, with a video ---------- */
+        .logo {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 50px 20px 40px;
+            /* shown while the video loads, or if it can't play */
+            background-image: url('images/logo_bg.webp');
+            background-size: cover;
+            background-position: center 30%;
+            background-repeat: no-repeat;
+            overflow: hidden;
+            min-height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* dark overlay for readability */
+        .logo::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(13, 17, 23, 0.4);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* fade into the page background (same as homepage) */
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 70%;
+            background: linear-gradient(to bottom, transparent 0%, #0d1117 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .logo img {
+            position: relative;
+            z-index: 2;
+            width: 70vw;
+            max-width: 800px;
+            height: auto;
+            display: inline-block;
+            filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.5));
+        }
+
+        .hero-toggle {
+            position: absolute;
+            bottom: 14px;
+            right: 14px;
+            z-index: 3;
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(13, 17, 23, 0.6);
+            -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
+            color: #fff;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+        }
+
+        .hero-toggle:hover { background: rgba(13, 17, 23, 0.9); border-color: #ff2e55; color: #ff2e55; }
+        .hero-toggle:active { transform: scale(0.92); }
+        .hero-toggle:focus-visible { outline: 2px solid #ff2e55; outline-offset: 3px; }
+        .hero-toggle svg { width: 16px; height: 16px; fill: currentColor; grid-area: 1 / 1; }
+        .hero-toggle .ico-play { display: none; }
+        .hero-toggle.is-paused .ico-play { display: block; }
+        .hero-toggle.is-paused .ico-pause { display: none; }
+
+        /* ---------- ABOUT CARD ---------- */
+        .about-wrap {
+            position: relative;
+            z-index: 2;
+            max-width: 760px;
+            margin: 40px auto 0;        /* room for the half of the avatar that sticks out above the card */
+            padding: 0 5%;
+        }
+
+        .about-card {
+            position: relative;
+            background: #161b22;
+            border: 1px solid #2d333b;
+            border-radius: 20px;
+            padding: 84px 40px 40px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        /* soft accent glow in the corner, clipped to the card's rounded shape */
+        .about-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(135deg, rgba(255, 46, 85, 0.10) 0%, transparent 45%);
+            pointer-events: none;
+        }
+
+        .pfp {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 132px;
+            height: 132px;
+            border-radius: 50%;
+            padding: 4px;
+            background: #0d1117;
+            border: 3px solid #ff2e55;
+            box-shadow: 0 0 24px rgba(255, 46, 85, 0.45);
+        }
+
+        .pfp img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #161b22;
+        }
+
+        .about-card h1 {
+            position: relative;
+            text-align: center;
+            font-size: 30px;
+            line-height: 1.2;
+            margin-bottom: 26px;
+        }
+
+        .about-card h1::after {
+            content: '';
+            display: block;
+            width: 44px;
+            height: 3px;
+            margin: 14px auto 0;
+            border-radius: 3px;
+            background: #ff2e55;
+        }
+
+        .about-card p {
+            position: relative;
+            color: #c9d1d9;
+            font-size: 16.5px;
+            line-height: 1.8;
+        }
+
+        .about-card p + p { margin-top: 18px; }
+
+        /* ---------- SOCIAL LINKS ---------- */
+        .socials {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 36px;
+        }
+
+        .social {
+            width: 68px;
+            height: 68px;
+            display: grid;
+            place-items: center;
+            background: #161b22;
+            border: 1px solid #2d333b;
+            border-radius: 18px;
+            text-decoration: none;
+            transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+        }
+
+        .social:hover,
+        .social:focus-visible {
+            transform: translateY(-5px) scale(1.07);
+            border-color: #ff2e55;
+            box-shadow: 0 0 18px rgba(255, 46, 85, 0.5);
+            outline: none;
+        }
+
+        .social:active { transform: scale(0.95); }
+
+        .social img,
+        .social svg {
+            width: 36px;
+            height: 36px;
+            display: block;
+        }
+
+        .social img { object-fit: contain; border-radius: 8px; }
+
+        .social .letters {
+            font-size: 18px;
+            font-weight: 800;
+            color: #e5e7eb;
+            letter-spacing: 0.02em;
+        }
+
+        /* ---------- EMPTY SPACE AT THE BOTTOM (on purpose) ----------
+           Keeps the content clear of mobile browser bars and bottom navigation.
+           Do not put anything in here. */
+        .page-end {
+            height: calc(clamp(200px, 32vh, 380px) + env(safe-area-inset-bottom, 0px));
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 768px) {
+            .nav-left .nav-icon { height: 40px; }
+            .nav-left .nav-title { height: 32px; }
+            .more-btn { font-size: 26px; padding: 6px 10px; }
+            .more-popup { right: -10px; }
+
+            .logo { padding: 30px 15px 30px; min-height: 160px; background-position: center 20%; }
+            .logo img { width: 90vw; }
+
+            .about-wrap { margin-top: 32px; padding: 0 16px; }
+            .about-card { padding: 78px 22px 30px; border-radius: 18px; }
+            .pfp { width: 120px; height: 120px; }
+            .about-card h1 { font-size: 26px; margin-bottom: 22px; }
+            .about-card p { font-size: 16px; line-height: 1.75; }
+
+            /* extra generous on phones: clears browser toolbars and gesture bars */
+            .page-end { height: calc(max(280px, 46vh) + env(safe-area-inset-bottom, 0px)); }
+        }
+
+        @media (max-width: 480px) {
+            .logo { min-height: 120px; padding: 20px 12px 25px; background-position: center 15%; }
+            .logo img { width: 95vw; }
+            .nav-left .nav-icon { height: 32px; }
+            .nav-left .nav-title { height: 26px; }
+
+            /* 6 icons -> 3 x 2 grid */
+            .socials {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 12px;
+                max-width: 320px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .social { width: 100%; height: auto; aspect-ratio: 1; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .main-scroll { scroll-behavior: auto; }
+            .social, .more-popup { transition: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-scroll">
+
+        <!-- ===== NAVIGATION BAR ===== -->
+        <nav class="navbar">
+            <a class="nav-left" href="index.html" aria-label="Strawberry Productions home">
+                <img src="images/strawberryicon.png" alt="" class="nav-icon" />
+                <img src="images/title.png" alt="Strawberry Productions" class="nav-title" />
+            </a>
+
+            <div class="nav-right">
+                <div class="more-wrapper">
+                    <button class="more-btn" id="moreBtn" aria-label="More" aria-haspopup="true" aria-expanded="false">⋮</button>
+                    <div class="more-popup" id="morePopup">
+                        <a href="index.html">Home</a>
+                        <a href="about_me.html" aria-current="page">About</a>
+                        <a href="More_tools.html">More tools</a>
+                        <a href="Extension.html">Extension</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ===== HERO: background video ===== -->
+        <header class="logo" id="hero">
+            <!-- 👉 To use a different video, change the src below -->
+            <video class="hero-video" id="heroVideo" src="images/intro.webm"
+                   autoplay muted loop playsinline preload="auto" aria-hidden="true" disablepictureinpicture></video>
+            <img src="images/logo.png" alt="Strawberry Productions" />
+
+            <button type="button" class="hero-toggle" id="heroToggle" aria-label="Pause background video" aria-pressed="false" title="Pause video">
+                <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.2"/><rect x="14" y="4" width="5" height="16" rx="1.2"/></svg>
+                <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>
+            </button>
+        </header>
+
+        <main class="about-wrap">
+
+            <!-- ===== ABOUT ME CARD ===== -->
+            <section class="about-card">
+                <!-- 👉 Your profile picture: upload it as images/user/pfp.png (or change the src) -->
+                <div class="pfp">
+                    <img src="images/user/pfp.png" data-fallback="images/strawberryicon.png" alt="MasterAatib" width="132" height="132" />
+                </div>
+
+                <h1>I am MasterAatib.</h1>
+
+                <p>I am an independent creator passionate about game development, digital creativity, and technology. I enjoy turning ideas into reality, experimenting with new possibilities, and building projects that others can enjoy.</p>
+
+                <p>Although I work independently, I strongly believe in collaboration. Bringing together different skills, perspectives, and ideas can lead to better outcomes than working alone. I am always open to connecting and collaborating with other creators to make something greater.</p>
+            </section>
+
+            <!-- ===== SOCIAL LINKS ===== -->
+            <nav class="socials" aria-label="Social links">
+                <a class="social" href="https://masteraatib.github.io/strawberry-productions/index.html" target="_blank" rel="noopener noreferrer" aria-label="Official Website" title="Official Website">
+                    <img src="images/strawberryicon.png" alt="" />
+                </a>
+
+                <!-- Icons for MCPEDL, Planet Minecraft and ModBay are each site's own favicon.
+                     To use your own artwork instead, change the src to a file in images/ -->
+                <a class="social" href="https://mcpedl.com/user/masteraatib/" target="_blank" rel="noopener noreferrer" aria-label="MCPEDL" title="MCPEDL">
+                    <img src="https://www.google.com/s2/favicons?domain=mcpedl.com&amp;sz=128" data-letters="MC" alt="" />
+                </a>
+
+                <a class="social" href="https://www.curseforge.com/members/strawberryproductions/projects" target="_blank" rel="noopener noreferrer" aria-label="CurseForge" title="CurseForge">
+                    <svg viewBox="0 0 24 24" fill="#F16436" aria-hidden="true"><path d="M18.326 9.2145S23.2261 8.4418 24 6.1882h-7.5066V4.4H0l2.0318 2.3576V9.173s5.1267-.2665 7.1098 1.2372c2.7146 2.516-3.053 5.917-3.053 5.917L5.0995 19.6c1.5465-1.4726 4.494-3.3775 9.8983-3.2857-2.0565.65-4.1245 1.6651-5.7344 3.2857h10.9248l-1.0288-3.2726s-7.918-4.6688-.8336-7.1127z"/></svg>
+                </a>
+
+                <a class="social" href="https://www.planetminecraft.com/member/aatib2808/" target="_blank" rel="noopener noreferrer" aria-label="Planet Minecraft" title="Planet Minecraft">
+                    <img src="https://www.google.com/s2/favicons?domain=planetminecraft.com&amp;sz=128" data-letters="PM" alt="" />
+                </a>
+
+                <a class="social" href="https://modbay.org/user/masteraatib/" target="_blank" rel="noopener noreferrer" aria-label="ModBay" title="ModBay">
+                    <img src="https://www.google.com/s2/favicons?domain=modbay.org&amp;sz=128" data-letters="MB" alt="" />
+                </a>
+
+                <a class="social" href="https://discord.gg/cywgrpgDGQ" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord">
+                    <svg viewBox="0 0 24 24" fill="#5865F2" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+                </a>
+            </nav>
+
+            <!-- Intentionally empty: keeps the page clear of mobile browser bars. Don't add content here. -->
+            <div class="page-end" aria-hidden="true"></div>
+        </main>
+
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // ---------- More (⋮) popup ----------
+            var moreBtn = document.getElementById('moreBtn');
+            var morePopup = document.getElementById('morePopup');
+
+            function setPopup(open) {
+                morePopup.classList.toggle('open', open);
+                moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
+
+            moreBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                setPopup(!morePopup.classList.contains('open'));
+            });
+            document.addEventListener('click', function (e) {
+                if (!morePopup.contains(e.target) && e.target !== moreBtn) setPopup(false);
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') setPopup(false);
+            });
+
+            // ---------- Profile picture: fall back to the strawberry icon until pfp.png is uploaded ----------
+            var pfp = document.querySelector('.pfp img');
+            function pfpFallback() {
+                var fb = pfp.getAttribute('data-fallback');
+                if (fb && pfp.getAttribute('src') !== fb) pfp.src = fb;
+            }
+            pfp.addEventListener('error', pfpFallback);
+            if (pfp.complete && pfp.naturalWidth === 0) pfpFallback();
+
+            // ---------- Social icons: show letters if a favicon can't load ----------
+            function lettersFor(img) {
+                var span = document.createElement('span');
+                span.className = 'letters';
+                span.textContent = img.getAttribute('data-letters');
+                img.replaceWith(span);
+            }
+            document.querySelectorAll('.social img[data-letters]').forEach(function (img) {
+                img.addEventListener('error', function () { lettersFor(img); });
+                if (img.complete && img.naturalWidth === 0) lettersFor(img);
+            });
+
+            // ---------- Hero video: pause / play ----------
+            var hero = document.getElementById('hero');
+            var video = document.getElementById('heroVideo');
+            var toggle = document.getElementById('heroToggle');
+            var userPaused = false;
+
+            function imageOnly() {            // video missing or unsupported: keep the image hero
+                video.style.display = 'none';
+                toggle.style.display = 'none';
+                try { video.pause(); } catch (e) {}
+            }
+
+            function syncButton() {
+                var paused = video.paused;
+                toggle.classList.toggle('is-paused', paused);
+                toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
+                toggle.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
+                toggle.title = paused ? 'Play video' : 'Pause video';
+            }
+
+            function tryPlay() {
+                var p = video.play();
+                if (p && typeof p.catch === 'function') p.catch(syncButton);   // autoplay blocked: button shows "play"
+            }
+
+            video.addEventListener('error', imageOnly);
+            video.addEventListener('play', syncButton);
+            video.addEventListener('pause', syncButton);
+
+            // (the 'error' listener above handles later failures; this catches one that already happened)
+            if (video.error) {
+                imageOnly();
+            } else {
+                toggle.addEventListener('click', function () {
+                    if (video.paused) { userPaused = false; tryPlay(); }
+                    else { userPaused = true; video.pause(); }
+                });
+
+                // Visitors who ask their device for less motion: don't autoplay
+                var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+                if (reduce && reduce.matches) {
+                    userPaused = true;
+                    video.removeAttribute('autoplay');
+                    video.pause();
+                }
+
+                // Save battery: pause while the hero is scrolled out of view
+                if ('IntersectionObserver' in window) {
+                    new IntersectionObserver(function (entries) {
+                        entries.forEach(function (entry) {
+                            if (userPaused) return;
+                            if (entry.isIntersecting) { if (video.paused) tryPlay(); }
+                            else if (!video.paused) { video.pause(); }
+                        });
+                    }, { threshold: 0.05 }).observe(hero);
+                }
+
+                syncButton();
+            }
+        })();
+    </script>
+</body>
+</html>

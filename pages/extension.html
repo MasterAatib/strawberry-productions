@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Extensions | Strawberry Productions</title>
+
+  <!-- SEO:START -->
+  <meta name="description" content="Extensions from Strawberry Productions for Minecraft Bedrock.">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="canonical" href="https://masteraatib.github.io/strawberry-productions/Extension.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta property="og:site_name" content="Strawberry Productions">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Extensions | Strawberry Productions">
+  <meta property="og:description" content="Extensions from Strawberry Productions for Minecraft Bedrock.">
+  <meta property="og:url" content="https://masteraatib.github.io/strawberry-productions/Extension.html">
+  <meta property="og:image" content="https://masteraatib.github.io/strawberry-productions/images/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Strawberry Productions logo with the tagline “If you can dream it, we can build it.”">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Extensions | Strawberry Productions">
+  <meta name="twitter:description" content="Extensions from Strawberry Productions for Minecraft Bedrock.">
+  <meta name="twitter:image" content="https://masteraatib.github.io/strawberry-productions/images/og-image.jpg">
+  <meta name="twitter:image:alt" content="Strawberry Productions logo with the tagline “If you can dream it, we can build it.”">
+  <!-- SEO:END -->
+    <!-- Fuse.js for fuzzy search -->
+    <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
+
+    <style>
+        /* ---------- RESET ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0d1117;
+            color: white;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ---------- SCROLLABLE CONTAINER ---------- */
+        .main-scroll {
+            height: 100vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .main-scroll::-webkit-scrollbar {
+            width: 10px;
+        }
+        .main-scroll::-webkit-scrollbar-thumb {
+            background: #ff2e55;
+            border-radius: 20px;
+        }
+        .main-scroll::-webkit-scrollbar-track {
+            background: #161b22;
+        }
+
+        /* ---------- NAVIGATION BAR ---------- */
+        .navbar {
+            background: #111827;
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px solid rgba(102, 95, 192, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-left .nav-icon {
+            height: 60px;
+            width: auto;
+            display: block;
+        }
+
+        .nav-left .nav-title {
+            height: 60px;
+            width: auto;
+            display: block;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Search box */
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #1f2937;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .search-box input {
+            padding: 10px 15px;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: white;
+            font-size: 15px;
+            width: 220px;
+            min-width: 140px;
+        }
+
+        .search-box input::placeholder {
+            color: #9ca3af;
+        }
+
+        .search-box button {
+            padding: 10px 18px;
+            border: none;
+            background: #ff2e55;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .search-box button:hover {
+            background: #e0294c;
+        }
+
+        /* ---------- MORE (⋮) BUTTON & POPUP ---------- */
+        .more-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .more-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 28px;
+            line-height: 1;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+            font-weight: bold;
+        }
+
+        .more-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: scale(1.05);
+        }
+
+        .more-btn:active {
+            transform: scale(0.92);
+        }
+
+        .more-popup {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            background: #161b22;
+            border: 1px solid #2d333b;
+            border-radius: 16px;
+            padding: 10px 0;
+            min-width: 160px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+
+            /* Animation */
+            opacity: 0;
+            transform: scale(0.92) translateY(-10px);
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 200;
+        }
+
+        .more-popup.open {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+        }
+
+        .more-popup a {
+            display: block;
+            padding: 10px 24px;
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: background 0.15s;
+            border-radius: 6px;
+            margin: 0 8px;
+        }
+
+        .more-popup a:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .more-popup a[aria-current="page"] {
+            color: #ff2e55;
+        }
+
+        /* ---------- LOGO SECTION (with BG image) ---------- */
+        .logo {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 50px 20px 40px;
+            background-image: url('images/logo_bg.webp');
+            background-size: cover;
+            background-position: center 30%;
+            background-repeat: no-repeat;
+            overflow: hidden;
+            min-height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 70%;
+            background: linear-gradient(to bottom, transparent 0%, #0d1117 100%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .logo::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 30%;
+            background: linear-gradient(to bottom, transparent, rgba(13, 17, 23, 0.6));
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .logo img {
+            position: relative;
+            z-index: 1;
+            width: 70vw;
+            max-width: 800px;
+            height: auto;
+            display: inline-block;
+            filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.5));
+        }
+
+        /* ---------- ANNOUNCEMENT (replaces the social cards) ---------- */
+        .announcement {
+            position: relative;
+            z-index: 10;
+            max-width: 1400px;
+            margin: -10px auto 26px;
+            padding: 0 5%;
+        }
+
+        .announcement-inner {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            background: #161b22;
+            border: 1px solid #2d333b;
+            border-left: 4px solid #ff2e55;
+            border-radius: 15px;
+            padding: 20px 24px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .announcement-icon {
+            font-size: 26px;
+            line-height: 1;
+            flex: none;
+        }
+
+        .announcement-label {
+            color: #ff2e55;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .announcement-body {
+            color: #e5e7eb;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .announcement-body p + p { margin-top: 10px; }
+        .announcement-body a { color: #ff2e55; }
+
+        /* ---------- ADDON GRID ---------- */
+        .addon-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            padding: 0 5% 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .addon-card {
+            background: #161b22;
+            border: 1px solid #2d333b;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, opacity 0.2s;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .addon-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .addon-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent, rgba(255, 46, 85, .12));
+            opacity: 0;
+            transition: 0.3s;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .addon-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Thumbnail is locked to 16:9; any source image is cropped to fit */
+        .addon-card img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            background: #0d1117;
+        }
+
+        .card-content {
+            padding: 15px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-content h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .card-content .description {
+            color: #9ca3af;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            flex: 1;
+        }
+
+        /* Download + star pills (filled in from js/Extension.js) */
+        .card-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .stat-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 12px;
+            background: #0d1117;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 10px;
+            color: #e5e7eb;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1;
+            white-space: nowrap;
+            cursor: default;
+        }
+
+        .stat-pill .ico {
+            font-size: 14px;
+            line-height: 1;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .card-content .view-btn {
+            display: block;
+            text-align: center;
+            padding: 10px;
+            background: #ff2e55;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: auto;
+            transition: background 0.2s;
+        }
+
+        .view-btn:hover {
+            background: #e0294c;
+        }
+
+        /* ---------- SORT TOOLBAR ---------- */
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 6px 5% 22px;
+        }
+
+        .sort-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .sort-label {
+            color: #9ca3af;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .sort-chips {
+            display: flex;
+            gap: 4px;
+            padding: 4px;
+            background: #161b22;
+            border: 1px solid #2d333b;
+            border-radius: 12px;
+        }
+
+        .sort-chip {
+            appearance: none;
+            border: none;
+            background: transparent;
+            color: #c9d1d9;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 9px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+        }
+
+        .sort-chip:hover {
+            background: rgba(255, 255, 255, 0.07);
+            color: #fff;
+        }
+
+        .sort-chip:focus-visible {
+            outline: 2px solid #ff2e55;
+            outline-offset: 2px;
+        }
+
+        .sort-chip.active {
+            background: #ff2e55;
+            color: #fff;
+            box-shadow: 0 2px 12px rgba(255, 46, 85, 0.35);
+        }
+
+        .result-count {
+            color: #9ca3af;
+            font-size: 14px;
+        }
+
+        .result-count strong {
+            color: #fff;
+        }
+
+        /* Soft fade-in when the order changes */
+        .addon-list.reorder .addon-card {
+            animation: cardIn 0.35s ease backwards;
+        }
+
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .addon-list.reorder .addon-card { animation: none; }
+        }
+
+        /* Hide cards not matching search */
+        .addon-card.hidden {
+            display: none;
+        }
+
+        /* No results message */
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px 20px;
+            color: #9ca3af;
+            font-size: 18px;
+            display: none;
+        }
+
+        .no-results.show {
+            display: block;
+        }
+
+        /* ---------- MOBILE ---------- */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 10px 4%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+
+            .nav-left {
+                justify-content: center;
+            }
+
+            .nav-left .nav-icon {
+                height: 40px;
+            }
+
+            .nav-left .nav-title {
+                height: 32px;
+            }
+
+            .nav-right {
+                flex-direction: row;
+                gap: 8px;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .search-box {
+                flex: 1;
+            }
+
+            .search-box input {
+                width: 100%;
+                flex: 1;
+                min-width: 80px;
+            }
+
+            .search-box button {
+                padding: 10px 14px;
+            }
+
+            .more-btn {
+                font-size: 26px;
+                padding: 6px 10px;
+            }
+
+            .more-popup {
+                right: -10px;
+            }
+
+            .logo {
+                padding: 30px 15px 30px;
+                min-height: 160px;
+                background-position: center 20%;
+            }
+
+            .logo img {
+                width: 90vw;
+            }
+
+            .announcement { margin-top: -6px; margin-bottom: 18px; padding: 0 15px; }
+            .announcement-inner { padding: 16px 16px; gap: 12px; }
+            .announcement-icon { font-size: 22px; }
+            .announcement-body { font-size: 15px; }
+
+            .addon-list {
+                grid-template-columns: 1fr;
+                padding: 0 5% 40px;
+            }
+
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+                padding: 4px 5% 18px;
+            }
+
+            .sort-group {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+
+            .sort-chips {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .sort-chip {
+                padding: 10px 8px;
+                text-align: center;
+            }
+
+            .result-count {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                min-height: 120px;
+                padding: 20px 12px 25px;
+                background-position: center 15%;
+            }
+            .logo img {
+                width: 95vw;
+            }
+
+            .nav-left .nav-icon {
+                height: 32px;
+            }
+
+            .nav-left .nav-title {
+                height: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-scroll">
+
+        <!-- ===== NAVIGATION BAR ===== -->
+        <nav class="navbar">
+            <!-- Left: icon + title -->
+            <div class="nav-left">
+                <img src="images/strawberryicon.png" alt="Strawberry Productions" class="nav-icon" />
+                <img src="images/title.png" alt="Strawberry Productions" class="nav-title" />
+            </div>
+
+            <!-- Right: search + more button -->
+            <div class="nav-right">
+                <div class="search-box">
+                    <input type="text" placeholder="Search extensions…" id="searchInput" />
+                    <button id="searchBtn">Search</button>
+                </div>
+
+                <!-- More (⋮) button with popup -->
+                <div class="more-wrapper">
+                    <button class="more-btn" id="moreBtn" aria-label="More">⋮</button>
+                    <div class="more-popup" id="morePopup">
+                        <a href="index.html">Home</a>
+                        <a href="about_me.html">About</a>
+                        <a href="More_tools.html">More tools</a>
+                        <a href="Extension.html" aria-current="page">Extension</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ===== LOGO with background image ===== -->
+        <div class="logo">
+            <img src="images/logo.png" alt="Strawberry Productions" />
+        </div>
+
+        <!-- ===== ANNOUNCEMENT (replaces the social cards) =====
+             ✏️ Write your announcement inside .announcement-body.
+             Use one <p>...</p> per paragraph; links work too: <a href="...">text</a> -->
+        <section class="announcement" id="announcement" aria-label="Announcement">
+            <div class="announcement-inner">
+                <div class="announcement-icon" aria-hidden="true">📢</div>
+                <div>
+                    <div class="announcement-label">Announcement</div>
+                    <div class="announcement-body">
+                        <p>Announcement coming soon.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SORT TOOLBAR ===== -->
+        <div class="toolbar" id="toolbar">
+            <div class="sort-group" role="group" aria-label="Sort extensions">
+                <span class="sort-label">Sort by</span>
+                <div class="sort-chips">
+                    <button type="button" class="sort-chip active" data-sort="recommended" aria-pressed="true">Recommended</button>
+                    <button type="button" class="sort-chip" data-sort="downloads" aria-pressed="false">Most downloaded</button>
+                    <button type="button" class="sort-chip" data-sort="likes" aria-pressed="false">Most liked</button>
+                    <button type="button" class="sort-chip" data-sort="az" aria-pressed="false">A to Z</button>
+                </div>
+            </div>
+            <div class="result-count" id="resultCount" aria-live="polite"></div>
+        </div>
+
+        <!-- ===== ADDON GRID ===== -->
+        <div class="addon-list" id="addonGrid">
+
+            <!-- Project cards are added here by js/Extension.js -->
+
+            <!-- No results message -->
+            <div class="no-results" id="noResults">No extensions found. Try a different keyword!</div>
+
+        </div>
+
+    </div>
+
+    <!-- Every project on this page is defined in js/Extension.js (loaded before the script below, which needs the cards) -->
+    <script src="js/Extension.js"></script>
+
+    <script>
+        (function() {
+            'use strict';
+
+            // ---------- MORE POPUP ----------
+            const moreBtn = document.getElementById('moreBtn');
+            const morePopup = document.getElementById('morePopup');
+
+            function togglePopup(e) {
+                e.stopPropagation();
+                morePopup.classList.toggle('open');
+            }
+
+            moreBtn.addEventListener('click', togglePopup);
+
+            // Close popup when clicking outside
+            document.addEventListener('click', function(e) {
+                const wrapper = document.querySelector('.more-wrapper');
+                if (wrapper && !wrapper.contains(e.target)) {
+                    morePopup.classList.remove('open');
+                }
+            });
+
+            // Close popup after clicking a link
+            morePopup.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', function() {
+                    morePopup.classList.remove('open');
+                });
+            });
+
+            // ---------- STATS (all numbers come from the projects in js/Extension.js) ----------
+            const STATS = (window.ADDON_STATS && typeof window.ADDON_STATS === 'object') ? window.ADDON_STATS : {};
+            if (!window.ADDON_STATS) {
+                console.warn('js/Extension.js was not loaded: no extensions to show.');
+            }
+
+            function toCount(v) {
+                const n = Number(v);
+                return (v !== null && v !== '' && isFinite(n) && n >= 0) ? n : null;
+            }
+
+            // 10400 -> "10.4 K", 6700 -> "6.7 K", 1250000 -> "1.3 M", 37 -> "37"
+            function compact(n) {
+                if (n < 1000) return String(Math.round(n));
+                const units = [[1e9, 'B'], [1e6, 'M'], [1e3, 'K']];
+                for (let i = 0; i < units.length; i++) {
+                    if (n >= units[i][0]) {
+                        const v = Math.round(n / units[i][0] * 10) / 10;
+                        if (v >= 1000 && i > 0) return '1 ' + units[i - 1][1];   // 999,960 -> "1 M"
+                        return v + ' ' + units[i][1];
+                    }
+                }
+                return String(n);
+            }
+
+            function makePill(kind, icon, value, noun) {
+                const el = document.createElement('span');
+                el.className = 'stat-pill stat-' + kind;
+                if (value !== null) el.title = value.toLocaleString('en-US') + ' ' + noun;
+                const ico = document.createElement('span');
+                ico.className = 'ico';
+                ico.setAttribute('aria-hidden', 'true');
+                ico.textContent = icon;
+                const num = document.createElement('span');
+                num.className = 'num';
+                num.textContent = value === null ? '—' : compact(value);
+                const sr = document.createElement('span');
+                sr.className = 'sr-only';
+                sr.textContent = ' ' + noun;
+                el.append(ico, num, sr);
+                return el;
+            }
+
+            // ---------- CARDS ----------
+            const grid = document.getElementById('addonGrid');
+            const cards = document.querySelectorAll('.addon-card');
+            const noResults = document.getElementById('noResults');
+            const searchInput = document.getElementById('searchInput');
+            const searchBtn = document.getElementById('searchBtn');
+            const resultCount = document.getElementById('resultCount');
+
+            // One record per card: search text, original position, stats
+            const items = [];
+            cards.forEach((card, index) => {
+                const title = card.dataset.title || card.querySelector('h3')?.textContent?.trim() || '';
+                const desc = card.dataset.desc || card.querySelector('.description')?.textContent?.trim() || '';
+                const link = card.querySelector('.view-btn')?.getAttribute('href') || '#';
+                const entry = STATS[card.dataset.id];
+
+                let downloads = 0, stars = 0;
+                if (entry && typeof entry === 'object') {
+                    const d = toCount(entry.downloads);
+                    const s = toCount(entry.stars);
+                    downloads = d === null ? 0 : d;
+                    stars = s === null ? 0 : s;
+
+                    const row = document.createElement('div');
+                    row.className = 'card-stats';
+                    row.append(
+                        makePill('downloads', '⬇️', d, 'downloads'),
+                        makePill('stars', '🌟', s, 'likes')
+                    );
+                    const btn = card.querySelector('.view-btn');
+                    btn.parentNode.insertBefore(row, btn);
+                }
+
+                items.push({ title, desc, link, element: card, index, downloads, stars });
+            });
+
+            // ---------- SORTING ----------
+            const sorters = {
+                recommended: (a, b) => a.index - b.index,                                   // the order written in index.html
+                downloads:   (a, b) => b.downloads - a.downloads || b.stars - a.stars || a.index - b.index,
+                likes:       (a, b) => b.stars - a.stars || b.downloads - a.downloads || a.index - b.index,
+                az:          (a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base', numeric: true }) || a.index - b.index
+            };
+            const sortChips = document.querySelectorAll('.sort-chip');
+            let currentSort = 'recommended';
+            let reorderTimer;
+
+            function applySort(animate) {
+                const sorted = items.slice().sort(sorters[currentSort] || sorters.recommended);
+                // Re-append in the new order (keeps keyboard tab order = visual order); the "no results" note stays last
+                sorted.forEach(it => grid.insertBefore(it.element, noResults));
+
+                if (animate) {
+                    grid.classList.remove('reorder');
+                    void grid.offsetWidth;           // restart the CSS animation
+                    grid.classList.add('reorder');
+                    clearTimeout(reorderTimer);
+                    reorderTimer = setTimeout(() => grid.classList.remove('reorder'), 500);
+                }
+            }
+
+            sortChips.forEach(chip => {
+                chip.addEventListener('click', function() {
+                    currentSort = this.dataset.sort;
+                    sortChips.forEach(c => {
+                        const on = c === this;
+                        c.classList.toggle('active', on);
+                        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+                    });
+                    applySort(true);
+                });
+            });
+
+            // ---------- FUSE.JS SEARCH ----------
+            // Fuzzy, typo-tolerant. If the Fuse CDN is blocked, falls back to a plain "contains" search.
+            const fuseOptions = {
+                keys: [
+                    { name: 'title', weight: 3 },
+                    { name: 'desc', weight: 2 }
+                ],
+                threshold: 0.35,          // typo tolerance (e.g. "gensin" → "Genshin")
+                distance: 100,
+                includeScore: true,
+                ignoreLocation: true,
+                minMatchCharLength: 2,
+                shouldSort: true,
+                findAllMatches: true
+            };
+
+            let fuse = null;
+            if (typeof Fuse === 'function') {
+                try { fuse = new Fuse(items, fuseOptions); } catch (err) { fuse = null; }
+            }
+
+            function findMatches(query) {
+                if (fuse) return new Set(fuse.search(query).map(r => r.item.element));
+                const q = query.toLowerCase();
+                return new Set(items
+                    .filter(it => (it.title + ' ' + it.desc).toLowerCase().includes(q))
+                    .map(it => it.element));
+            }
+
+            function updateCount(visible) {
+                const total = items.length;
+                const noun = total === 1 ? 'extension' : 'extensions';
+                resultCount.innerHTML = (visible === total)
+                    ? '<strong>' + total + '</strong> ' + noun
+                    : 'Showing <strong>' + visible + '</strong> of ' + total + ' ' + noun;
+            }
+
+            function performSearch(query) {
+                const trimmed = query.trim();
+
+                // If search is empty, show all cards
+                if (trimmed.length === 0) {
+                    cards.forEach(card => card.classList.remove('hidden'));
+                    noResults.classList.toggle('show', items.length === 0);
+                    updateCount(items.length);
+                    return;
+                }
+
+                const found = findMatches(trimmed);
+
+                let visible = 0;
+                cards.forEach(card => {
+                    if (found.has(card)) {
+                        card.classList.remove('hidden');
+                        visible++;
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+
+                noResults.classList.toggle('show', visible === 0);
+                updateCount(visible);
+            }
+
+            // Live search on input (with debounce)
+            let debounceTimer;
+            searchInput.addEventListener('input', function() {
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(() => {
+                    performSearch(this.value);
+                }, 200);
+            });
+
+            // Search on button click
+            searchBtn.addEventListener('click', function() {
+                performSearch(searchInput.value);
+            });
+
+            // Search on Enter key
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    performSearch(this.value);
+                }
+            });
+
+            // No projects in js/Extension.js yet: show a friendly note and hide the sort bar
+            if (items.length === 0) {
+                noResults.textContent = 'No extensions yet. Check back soon!';
+                document.getElementById('toolbar').style.display = 'none';
+            }
+
+            // Initial state: default order, show all
+            applySort(false);
+            performSearch(searchInput.value);
+
+            console.log('🔍 Search + sorting ready — ' + items.length + ' extensions, ' +
+                Object.keys(STATS).length + ' with stats from js/Extension.js.');
+
+        })();
+    </script>
+
+</body>
+</html>
