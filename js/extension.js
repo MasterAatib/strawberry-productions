@@ -37,22 +37,22 @@
 
     // ⚠️ SAMPLE ENTRIES — delete these two blocks and add your real projects.
     {
-      id: 'sample-extension-1',
-      title: 'Sample Extension 1',
-      description: 'Placeholder project. Edit or delete this entry in js/Extension.js.',
-      image: 'images/genshin/Genshin_x_Craft_thumbnail.webp',
-      link: '#',
-      downloads: 0,
-      stars: 0
+      id: 'wind-glider',
+      title: 'Genshin Impact Wind Glider Elytra Pack',
+      description: 'Genshin Impact Wind Glider Textures for Minecraft Bedrock.',
+      image: 'https://media.forgecdn.net/attachments/737/241/08_17_2023_01_05_16_402_2.png',
+      link: 'https://www.curseforge.com/minecraft-bedrock/addons/genshin-impact-wind-glider-elytra-pack-bedrock',
+      downloads: 6986,
+      stars: 117
     },
     {
-      id: 'sample-extension-2',
-      title: 'Sample Extension 2',
-      description: 'Another placeholder. Each project in this list becomes one card.',
-      image: 'images/coldwheels/coldwheels.png',
-      link: '#',
-      downloads: 0,
-      stars: 0
+      id: 'baron-bunny',
+      title: 'Baron impact',
+      description: 'This addon focuses on adding features from Genshin impact into minecraft bedrock.',
+      image: 'https://media.forgecdn.net/attachments/1747/759/mcpedl-png.png',
+      link: 'https://www.curseforge.com/minecraft-bedrock/addons/baron-impact',
+      downloads: 450,
+      stars: 2
     }
 
   ];
