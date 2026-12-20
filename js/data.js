@@ -24,15 +24,15 @@
 
 window.ADDON_STATS = {
   // id (matches data-id on the card)    downloads    stars (likes)
-  "genshin-x-craft":         { downloads: 11694,   stars: 52 },  // Genshin X Craft
-  "coldwheels":              { downloads: 6761,    stars: 6  },  // Coldwheels
-  "starter-house":           { downloads: 22148,   stars: 5  },  // Starter House
-  "tournament-of-power":     { downloads: 33832,   stars: 15  },  // Tournament of Power (map)
+  "genshin-x-craft":         { downloads: 11921,   stars: 53 },  // Genshin X Craft
+  "coldwheels":              { downloads: 6837,    stars: 6  },  // Coldwheels
+  "starter-house":           { downloads: 22241,   stars: 5  },  // Starter House
+  "tournament-of-power":     { downloads: 34305,   stars: 15  },  // Tournament of Power (map)
   "beyblade-classic":        { downloads: 1,       stars: 5  },  // Beyblade Classic (no CurseForge project)
-  "tybw-rp":                 { downloads: 1177,    stars: 0  },  // TYBW RP
-  "answer-to-extinction":    { downloads: 5307,    stars: 10  },  // Answer to Extinction
-  "player-like-npc":         { downloads: 12163,   stars: 20  },  // Player like NPC
-  "time-machine":            { downloads: 4740,    stars: 1  },  // Time Machine
-  "elemental-spin-tops":     { downloads: 23388,   stars: 38  },  // Elemental Spin Tops (Anime)
-  "tournament-of-power-rp":  { downloads: 113365,  stars: 11  }   // Tournament of Power RP
+  "tybw-rp":                 { downloads: 1424,    stars: 2  },  // TYBW RP
+  "answer-to-extinction":    { downloads: 5352,    stars: 10  },  // Answer to Extinction
+  "player-like-npc":         { downloads: 12381,   stars: 21  },  // Player like NPC
+  "time-machine":            { downloads: 5000,    stars: 1  },  // Time Machine
+  "elemental-spin-tops":     { downloads: 23900,   stars: 38  },  // Elemental Spin Tops (Anime)
+  "tournament-of-power-rp":  { downloads: 113716,  stars: 12  }   // Tournament of Power RP
 };
